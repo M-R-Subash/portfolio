@@ -2,15 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
 
-const NAV_ITEMS = [
-  { label: "Work", href: "#projects", id: "projects" },
-  { label: "About", href: "#experience", id: "experience" },
-  { label: "Skills", href: "#skills", id: "skills" },
-  { label: "Contact", href: "#contact", id: "contact" },
+const SECTIONS = [
+  { num: "01", label: "Home", href: "#", id: "about" },
+  { num: "02", label: "Work", href: "#projects", id: "projects" },
+  { num: "03", label: "About", href: "#experience", id: "experience" },
+  { num: "04", label: "Skills", href: "#skills", id: "skills" },
+  { num: "05", label: "Education", href: "#education", id: "education" },
+  { num: "06", label: "Contact", href: "#contact", id: "contact" },
 ];
 
 const HERO_ITEMS = [
@@ -53,7 +55,10 @@ function ThemeIcon({ dark }: { dark: boolean }) {
 export default function Navbar() {
   const [dark, setDark] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState("projects");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const { scrollYProgress } = useScroll();
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -65,20 +70,29 @@ export default function Navbar() {
       setScrolled(window.scrollY > 140);
 
       const triggerY = window.innerHeight * 0.45;
-      let current = "projects";
-      for (const item of NAV_ITEMS) {
+      let current = 0;
+      SECTIONS.forEach((item, idx) => {
         const el = document.getElementById(item.id);
         if (el && el.getBoundingClientRect().top <= triggerY) {
-          current = item.id;
+          current = idx;
         }
-      }
-      setActiveId(current);
+      });
+      setActiveIndex(current);
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   const applyTheme = (next: boolean) => {
     setDark(next);
@@ -146,6 +160,8 @@ export default function Navbar() {
     }
   };
 
+  const currentSection = SECTIONS[activeIndex] ?? SECTIONS[0];
+
   return (
     <>
       {/* Editorial Top Bar in Hero */}
@@ -160,7 +176,6 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between">
-          {/* Dennis-style rotating copyright mark + sliding name */}
           <MagneticButton strength={0.2}>
             <a href="#" className="group flex items-center gap-1.5 text-sm font-medium tracking-tight">
               <span className="inline-block transition-transform duration-500 ease-out group-hover:rotate-[360deg]">
@@ -209,73 +224,220 @@ export default function Navbar() {
         </div>
       </motion.header>
 
-      {/* Smooth Floating Capsule Menu when scrolling past Hero */}
+      {/* Creative Floating Corner Controls: Rolling Section Pill + Scroll-Ring Menu Trigger */}
       <AnimatePresence>
-        {scrolled && (
+        {(scrolled || menuOpen) && (
           <motion.div
-            initial={{ opacity: 0, y: -28, scale: 0.9, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, y: -24, scale: 0.92, filter: "blur(6px)" }}
+            initial={{ opacity: 0, y: -24, scale: 0.85 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.85 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed left-1/2 top-5 z-40 -translate-x-1/2"
+            className="fixed right-5 top-5 z-50 flex items-center gap-3 sm:right-9 sm:top-7"
           >
-            <nav
-              aria-label="Floating navigation"
-              className="flex items-center gap-1 rounded-full border border-black/10 bg-[#f7f7f5]/85 p-1.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.2)] backdrop-blur-xl dark:border-white/15 dark:bg-[#141517]/85 dark:shadow-[0_12px_40px_-10px_rgba(0,0,0,0.65)]"
-            >
-              <MagneticButton strength={0.2}>
-                <a
-                  href="#"
-                  aria-label="Back to top"
-                  className="grid h-8 w-8 place-items-center rounded-full text-xs font-semibold tracking-tight transition-colors hover:bg-black/5 dark:hover:bg-white/10"
-                >
-                  S.
-                </a>
-              </MagneticButton>
+            {/* Rolling current section + theme pill */}
+            {!menuOpen && (
+              <div className="flex items-center gap-2 rounded-full border border-black/10 bg-[#f7f7f5]/85 py-1.5 pl-4 pr-1.5 shadow-[0_12px_35px_-10px_rgba(0,0,0,0.2)] backdrop-blur-xl dark:border-white/15 dark:bg-[#18191e]/85 dark:shadow-[0_12px_35px_-10px_rgba(0,0,0,0.65)]">
+                <div className="relative flex h-5 w-24 items-center overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={currentSection.id}
+                      initial={{ y: 14, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -14, opacity: 0 }}
+                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                      className="flex items-center gap-2 text-xs font-medium tracking-tight"
+                    >
+                      <span className="font-mono text-[10px] text-[#3b66f5]">
+                        {currentSection.num}
+                      </span>
+                      <span className="truncate">{currentSection.label}</span>
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
 
-              <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-black/10 dark:bg-white/15" />
-
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeId === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={item.href}
-                    className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 sm:px-4 ${
-                      isActive
-                        ? "text-[#f7f7f5] dark:text-[#141517]"
-                        : "text-black/65 hover:text-black dark:text-white/65 dark:hover:text-white"
-                    }`}
+                <MagneticButton strength={0.2}>
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+                    className="group relative grid h-8 w-8 place-items-center overflow-hidden rounded-full border border-black/10 transition-colors duration-300 hover:border-transparent hover:text-white dark:border-white/15 dark:hover:text-black"
                   >
-                    {isActive && (
-                      <motion.span
-                        layoutId="floating-nav-pill"
-                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-[#141517] dark:bg-[#f2f2ef]"
-                      />
-                    )}
-                    <span className="relative z-10">{item.label}</span>
-                  </a>
-                );
-              })}
+                    <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
+                    <span className="relative z-10">
+                      <ThemeIcon dark={dark} />
+                    </span>
+                  </button>
+                </MagneticButton>
+              </div>
+            )}
 
-              <span aria-hidden="true" className="mx-0.5 h-4 w-px bg-black/10 dark:bg-white/15" />
+            {/* Magnetic Circular Menu Trigger with Live Scroll-Progress Ring */}
+            <MagneticButton strength={0.35}>
+              <button
+                type="button"
+                onClick={() => setMenuOpen((open) => !open)}
+                aria-expanded={menuOpen}
+                aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+                className="group relative grid h-14 w-14 place-items-center overflow-hidden rounded-full bg-[#141517] text-[#f7f7f5] shadow-2xl transition-colors duration-300 dark:bg-[#f2f2ef] dark:text-[#111215]"
+              >
+                <CircleFill className="bg-[#3b66f5]" />
 
-              <MagneticButton strength={0.2}>
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-                  className="group relative grid h-8 w-8 place-items-center overflow-hidden rounded-full transition-colors duration-300 hover:text-white dark:hover:text-black"
+                {/* Live circular scroll progress ring */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 56 56"
+                  className="pointer-events-none absolute inset-0 z-10 h-full w-full -rotate-90"
                 >
-                  <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
-                  <span className="relative z-10">
-                    <ThemeIcon dark={dark} />
-                  </span>
-                </button>
-              </MagneticButton>
-            </nav>
+                  <circle
+                    cx="28"
+                    cy="28"
+                    r="25"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeOpacity="0.14"
+                    strokeWidth="1.5"
+                  />
+                  <motion.circle
+                    cx="28"
+                    cy="28"
+                    r="25"
+                    fill="none"
+                    stroke="#3b66f5"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    style={{ pathLength: scrollYProgress }}
+                    className="transition-colors duration-300 group-hover:stroke-white"
+                  />
+                </svg>
+
+                {/* Animated two-bar hamburger -> X */}
+                <span className="relative z-10 flex h-4 w-5 flex-col items-center justify-center group-hover:text-white">
+                  <span
+                    className={`block h-[1.5px] w-5 bg-current transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+                      menuOpen ? "translate-y-[1px] rotate-45" : "-translate-y-1"
+                    }`}
+                  />
+                  <span
+                    className={`block h-[1.5px] w-5 bg-current transition-transform duration-300 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+                      menuOpen ? "-translate-y-[0.5px] -rotate-45" : "translate-y-1"
+                    }`}
+                  />
+                </span>
+              </button>
+            </MagneticButton>
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Curved Elastic Side Drawer */}
+      <AnimatePresence>
+        {menuOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+              onClick={() => setMenuOpen(false)}
+              className="fixed inset-0 z-40 bg-black/45 backdrop-blur-xs"
+            />
+
+            <motion.aside
+              aria-label="Navigation menu"
+              initial={{ x: "calc(100% + 100px)" }}
+              animate={{ x: 0 }}
+              exit={{ x: "calc(100% + 100px)" }}
+              transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+              className="fixed inset-y-0 right-0 z-40 flex w-full max-w-md flex-col justify-between bg-[#141517] px-10 pb-10 pt-24 text-[#f7f7f5] shadow-2xl dark:bg-[#f7f7f5] dark:text-[#141517] sm:px-14"
+            >
+              {/* Animated SVG Curved Left Edge */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 100 1000"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute -left-[99px] top-0 h-full w-[100px] fill-[#141517] dark:fill-[#f7f7f5]"
+              >
+                <motion.path
+                  initial={{ d: "M100 0 L100 1000 Q-120 500 100 0" }}
+                  animate={{ d: "M100 0 L100 1000 Q100 500 100 0" }}
+                  exit={{ d: "M100 0 L100 1000 Q-120 500 100 0" }}
+                  transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+                />
+              </svg>
+
+              <div>
+                <p className="border-b border-white/15 pb-4 text-[11px] uppercase tracking-[0.22em] text-white/45 dark:border-black/15 dark:text-black/45">
+                  Navigation
+                </p>
+
+                <ul className="mt-8 space-y-3">
+                  {SECTIONS.map((item, idx) => {
+                    const isActive = activeIndex === idx;
+                    return (
+                      <motion.li
+                        key={item.id}
+                        initial={{ x: 70, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        exit={{ x: 60, opacity: 0 }}
+                        transition={{
+                          duration: 0.65,
+                          delay: 0.04 * idx,
+                          ease: [0.76, 0, 0.24, 1],
+                        }}
+                      >
+                        <MagneticButton strength={0.18}>
+                          <a
+                            href={item.href}
+                            onClick={() => setMenuOpen(false)}
+                            className="group flex items-center gap-4 py-1 text-4xl font-medium tracking-tight transition-opacity hover:opacity-75 sm:text-5xl"
+                          >
+                            <span
+                              className={`h-2.5 w-2.5 rounded-full bg-current transition-transform duration-300 ${
+                                isActive ? "scale-100" : "scale-0 group-hover:scale-100"
+                              }`}
+                            />
+                            <span>{item.label}</span>
+                          </a>
+                        </MagneticButton>
+                      </motion.li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <div className="border-t border-white/15 pt-6 dark:border-black/15">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-white/45 dark:text-black/45">
+                  Links
+                </p>
+                <div className="mt-3 flex flex-wrap items-center gap-6 text-sm">
+                  <a
+                    href="/Fresher - Frontend Developer - Subash M R.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-opacity hover:opacity-60"
+                  >
+                    Resume ↗
+                  </a>
+                  <a
+                    href="https://github.com/M-R-Subash"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-opacity hover:opacity-60"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/subash-m-r/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-opacity hover:opacity-60"
+                  >
+                    LinkedIn
+                  </a>
+                </div>
+              </div>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
     </>
