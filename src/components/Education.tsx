@@ -1,5 +1,3 @@
-"use client";
-
 import { educationData, type TimelineEntry } from "./Data";
 import { FaCalendarAlt, FaGraduationCap, FaBriefcase } from "react-icons/fa";
 import ScrollReveal from "./ScrollReveal";

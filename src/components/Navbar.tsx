@@ -8,12 +8,10 @@ import ScrambleText from "./ScrambleText";
 
 type Theme = "light" | "dark";
 
-type NavbarProps = {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-};
+const THEME_KEY = "portfolio-theme";
 
-const Navbar = ({ theme, setTheme }: NavbarProps) => {
+const Navbar = () => {
+  const [theme, setThemeState] = useState<Theme>("light");
   const [activeSection, setActiveSection] = useState("about");
   const [scrolled, setScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -21,27 +19,54 @@ const Navbar = ({ theme, setTheme }: NavbarProps) => {
   const [modeHovered, setModeHovered] = useState(false);
   const [mobileModeHovered, setMobileModeHovered] = useState(false);
 
+  // Read the theme that the inline script in the layout already applied.
+  // The saved theme only exists in the browser, so it cannot be read during render.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setThemeState(document.documentElement.classList.contains("dark") ? "dark" : "light");
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
+    setThemeState(nextTheme);
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch {
+      // Ignore storage errors.
+    }
+  };
+
+  useEffect(() => {
+    // One update per animation frame keeps scrolling smooth.
+    let frame = 0;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setScrolled(window.scrollY > 20);
 
-      const sections = ["about", "journey", "education", "skills", "projects"];
-      const currentSection = sections.find((section) => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
+        const sections = ["about", "journey", "education", "skills", "projects"];
+        const currentSection = sections.find((section) => {
+          const element = document.getElementById(section);
+          if (element) {
+            const rect = element.getBoundingClientRect();
+            return rect.top <= 100 && rect.bottom >= 100;
+          }
+          return false;
+        });
+
+        if (currentSection) {
+          setActiveSection(currentSection);
         }
-        return false;
       });
-
-      if (currentSection) {
-        setActiveSection(currentSection);
-      }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   const handleScroll = (id: string) => {
@@ -126,7 +151,7 @@ const Navbar = ({ theme, setTheme }: NavbarProps) => {
             {/* Desktop Action Buttons */}
             <div className="hidden lg:flex items-center space-x-3">
               <button
-                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                onClick={toggleTheme}
                 onMouseEnter={() => setModeHovered(true)}
                 onMouseLeave={() => setModeHovered(false)}
                 className="cyber-btn border border-zinc-300 dark:border-zinc-600 bg-transparent text-zinc-700 dark:text-zinc-300 px-4 py-2 font-mono text-xs rounded-none"
@@ -159,7 +184,7 @@ const Navbar = ({ theme, setTheme }: NavbarProps) => {
             {/* Mobile Controls */}
             <div className="lg:hidden flex items-center space-x-2">
               <button
-                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+                onClick={toggleTheme}
                 onMouseEnter={() => setMobileModeHovered(true)}
                 onMouseLeave={() => setMobileModeHovered(false)}
                 className="cyber-btn border border-zinc-200 dark:border-zinc-700 bg-transparent text-zinc-700 dark:text-zinc-300 px-3 py-1.5 font-mono text-[9px] rounded-none"

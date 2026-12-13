@@ -16,12 +16,20 @@ const Footer = () => {
   }, []);
 
   useEffect(() => {
+    let frame = 0;
     const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 300);
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        setShowScrollTop(window.scrollY > 300);
+      });
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   const scrollToTop = () => {

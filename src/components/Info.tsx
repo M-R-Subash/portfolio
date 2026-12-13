@@ -235,7 +235,7 @@ const Info = () => {
 
                 <div className="relative overflow-hidden w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 border border-zinc-200 dark:border-zinc-900 bg-zinc-100 dark:bg-zinc-900 transition-all duration-300">
                   <Image
-                    src="/profile.jpg"
+                    src="/profile.webp"
                     alt="Subash M R"
                     fill
                     priority

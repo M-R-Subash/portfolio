@@ -1,5 +1,3 @@
-"use client";
-
 import { experienceData } from "./Data";
 import { FaCalendarAlt, FaBriefcase } from "react-icons/fa";
 import ScrollReveal from "./ScrollReveal";

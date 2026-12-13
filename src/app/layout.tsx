@@ -16,12 +16,30 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+// Set NEXT_PUBLIC_SITE_URL after you deploy, so share links point to your domain.
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://subashm-r.vercel.app";
+
+const DESCRIPTION =
+  "Portfolio of Subash M R, a Full Stack Intern at YS Innovation in Coimbatore. Frontend developer working with React, TypeScript, WordPress, WooCommerce and Shopify.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Subash M R | Frontend Engineer & Designer",
-  description:
-    "Portfolio of Subash M R, a Full Stack Intern at YS Innovation in Coimbatore. Frontend developer working with React, TypeScript, WordPress, WooCommerce and Shopify.",
+  description: DESCRIPTION,
   icons: {
     icon: "/logo.webp",
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    title: "Subash M R | Frontend Engineer & Designer",
+    description: DESCRIPTION,
+    siteName: "Subash M R",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Subash M R | Frontend Engineer & Designer",
+    description: DESCRIPTION,
   },
 };
 

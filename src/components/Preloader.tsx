@@ -18,19 +18,20 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
     setYear(new Date().getFullYear());
   }, []);
 
+  // The page is already rendered by the server, so the boot screen stays short.
   const logLines = [
-    { text: ">> CONNECTING TO SERVER...", delay: 100 },
-    { text: ">> STATUS: SECURE CONNECTION ESTABLISHED", delay: 350 },
-    { text: ">> INIT_HANDSHAKE: [SUBASH_PORTFOLIO_v2.0]", delay: 550 },
-    { text: ">> COMPILING MODULES: [React, Tailwind, Framer-Motion, Lenis]", delay: 800 },
-    { text: ">> LOADING CREDENTIAL DATABASE... [OK]", delay: 1100 },
-    { text: ">> ESTABLISHING HUD_INTERFACE... [ACTIVE]", delay: 1350 },
-    { text: ">> BOOT_SEQUENCE_SUCCESSFUL. STARTING SESSION...", delay: 1600 },
+    { text: ">> CONNECTING TO SERVER...", delay: 60 },
+    { text: ">> STATUS: SECURE CONNECTION ESTABLISHED", delay: 140 },
+    { text: ">> INIT_HANDSHAKE: [SUBASH_PORTFOLIO_v2.0]", delay: 220 },
+    { text: ">> COMPILING MODULES: [React, Tailwind, Framer-Motion, Lenis]", delay: 300 },
+    { text: ">> LOADING CREDENTIAL DATABASE... [OK]", delay: 400 },
+    { text: ">> ESTABLISHING HUD_INTERFACE... [ACTIVE]", delay: 500 },
+    { text: ">> BOOT_SEQUENCE_SUCCESSFUL. STARTING SESSION...", delay: 600 },
   ];
 
   useEffect(() => {
     // Increment percent
-    const duration = 1800; // 1.8 seconds total
+    const duration = 650; // about 0.65 seconds total
     const intervalTime = 20;
     const steps = duration / intervalTime;
     const stepVal = 100 / steps;
@@ -43,7 +44,7 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
         clearInterval(timer);
         setTimeout(() => {
           onComplete();
-        }, 300);
+        }, 150);
       }
       setPercent(Math.floor(currentPercent));
     }, intervalTime);

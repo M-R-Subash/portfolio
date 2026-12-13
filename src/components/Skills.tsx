@@ -1,5 +1,3 @@
-"use client";
-
 import { technicalSkills } from "./Data";
 import { FaLaptopCode, FaDatabase, FaCogs } from "react-icons/fa";
 import ScrollReveal from "./ScrollReveal";

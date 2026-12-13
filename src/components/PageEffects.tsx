@@ -3,32 +3,18 @@
 import { useEffect, useState } from "react";
 import Lenis from "lenis";
 import { AnimatePresence } from "framer-motion";
-import Navbar from "./Navbar";
-import Info from "./Info";
 import Preloader from "./Preloader";
 import HUDTracker from "./HUDTracker";
-import Experience from "./Experience";
-import Education from "./Education";
-import Skills from "./Skills";
-import Projects from "./Projects";
-import Footer from "./Footer";
 
-type Theme = "light" | "dark";
-
-const THEME_KEY = "portfolio-theme";
 const PRELOADER_KEY = "portfolio-preloader-loaded-at";
 const ONE_DAY = 24 * 60 * 60 * 1000;
 
-const Portfolio = () => {
-  const [theme, setThemeState] = useState<Theme>("light");
+/**
+ * Browser-only extras: boot screen, smooth scrolling and the HUD readout.
+ * The page content itself is rendered on the server.
+ */
+const PageEffects = () => {
   const [isLoading, setIsLoading] = useState(true);
-
-  // Sync the React state with the theme that the inline script already applied.
-  // The saved theme only exists in the browser, so it cannot be read during render.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setThemeState(document.documentElement.classList.contains("dark") ? "dark" : "light");
-  }, []);
 
   // Skip the preloader if the page was opened in the last 24 hours.
   useEffect(() => {
@@ -42,16 +28,6 @@ const Portfolio = () => {
       // localStorage can be blocked; show the preloader instead.
     }
   }, []);
-
-  const setTheme = (nextTheme: Theme) => {
-    setThemeState(nextTheme);
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
-    try {
-      localStorage.setItem(THEME_KEY, nextTheme);
-    } catch {
-      // Ignore storage errors.
-    }
-  };
 
   const handlePreloaderComplete = () => {
     try {
@@ -91,19 +67,9 @@ const Portfolio = () => {
       <AnimatePresence mode="wait">
         {isLoading && <Preloader onComplete={handlePreloaderComplete} />}
       </AnimatePresence>
-
       <HUDTracker />
-      <Navbar theme={theme} setTheme={setTheme} />
-      <main>
-        <Info />
-        <Experience />
-        <Education />
-        <Skills />
-        <Projects />
-      </main>
-      <Footer />
     </>
   );
 };
 
-export default Portfolio;
+export default PageEffects;

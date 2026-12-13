@@ -1,15 +1,9 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
-import { FaLocationArrow } from "react-icons/fa";
 import { PROJECTS } from "./Data";
 import ScrollReveal from "./ScrollReveal";
-import ScrambleText from "./ScrambleText";
+import ProjectLink from "./ProjectLink";
 
 const Projects = () => {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
   const getProjectStatus = (name: string) => {
     const statuses: Record<string, string> = {
       "YS LEADGEN": "LIVE / PRODUCTION",
@@ -129,29 +123,7 @@ const Projects = () => {
 
               {/* View Live Link / Launch */}
               <div className="pt-4 border-t border-zinc-200 dark:border-zinc-900 mt-5 transition-all duration-300">
-                {project.link !== "#" ? (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onMouseEnter={() => setHoveredIndex(index)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                    className="cyber-btn w-full flex items-center justify-center gap-2 border border-zinc-900 bg-zinc-900 text-white dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 hover:bg-zinc-800 dark:hover:bg-zinc-800 py-2.5 font-mono text-[10px] font-extrabold rounded-none uppercase"
-                  >
-                    <span className="btn-corner btn-corner-tl"></span>
-                    <span className="btn-corner btn-corner-tr"></span>
-                    <span className="btn-corner btn-corner-bl"></span>
-                    <span className="btn-corner btn-corner-br"></span>
-                    <span>
-                      <ScrambleText text="LAUNCH PROJECT" trigger={hoveredIndex === index} />
-                    </span>
-                    <FaLocationArrow className="text-[8px]" />
-                  </a>
-                ) : (
-                  <div className="w-full flex items-center justify-center gap-2 border border-zinc-200 dark:border-zinc-900 bg-transparent text-zinc-400 dark:text-zinc-500 py-2.5 font-mono text-[10px] font-extrabold tracking-wider transition-all duration-300 rounded-none cursor-not-allowed uppercase">
-                    <span>LOCAL PREVIEW ONLY</span>
-                  </div>
-                )}
+                <ProjectLink href={project.link} />
               </div>
             </ScrollReveal>
           ))}

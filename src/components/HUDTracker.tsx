@@ -18,9 +18,16 @@ export default function HUDTracker() {
     checkDevice();
     window.addEventListener("resize", checkDevice);
 
-    // Track cursor coordinates
+    // Track cursor coordinates, at most once per frame
+    let cursorFrame = 0;
+    let latestPos = { x: 0, y: 0 };
     const handleMouseMove = (e: MouseEvent) => {
-      setCursorPos({ x: e.clientX, y: e.clientY });
+      latestPos = { x: e.clientX, y: e.clientY };
+      if (cursorFrame) return;
+      cursorFrame = requestAnimationFrame(() => {
+        cursorFrame = 0;
+        setCursorPos(latestPos);
+      });
     };
 
     // Track scroll progress
@@ -43,8 +50,8 @@ export default function HUDTracker() {
       setElapsedTime(elapsed.toFixed(1));
     }, 100);
 
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     // Initial scroll check
     handleScroll();
@@ -53,6 +60,7 @@ export default function HUDTracker() {
       window.removeEventListener("resize", checkDevice);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("scroll", handleScroll);
+      if (cursorFrame) cancelAnimationFrame(cursorFrame);
       clearInterval(timeInterval);
     };
   }, []);
