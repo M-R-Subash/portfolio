@@ -14,6 +14,7 @@ import {
 } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
+import { LuArrowDown, LuArrowUpRight } from "react-icons/lu";
 
 export default function Info() {
   const heroRef = useRef<HTMLElement>(null);
@@ -135,7 +136,7 @@ export default function Info() {
                 <CircleFill className="bg-[#3b66f5]" />
                 <span className="relative z-10 flex items-center gap-2.5">
                   Selected Work
-                  <span aria-hidden="true">↓</span>
+                  <LuArrowDown aria-hidden="true" className="h-3.5 w-3.5" />
                 </span>
               </a>
             </MagneticButton>
@@ -149,7 +150,7 @@ export default function Info() {
               >
                 <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
                 <span className="relative z-10 flex items-center gap-2">
-                  Resume <span aria-hidden="true">↗</span>
+                  Resume <LuArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                 </span>
               </a>
             </MagneticButton>

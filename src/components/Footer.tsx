@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
+import { LuArrowUpRight } from "react-icons/lu";
 
 const EMAIL = "subashmr1301@gmail.com";
 
@@ -121,7 +122,9 @@ export default function Footer() {
               className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517] dark:border-black/20 dark:hover:text-[#f7f7f5]"
             >
               <CircleFill className="bg-white dark:bg-[#141517]" />
-              <span className="relative z-10">Download Resume ↗</span>
+              <span className="relative z-10 flex items-center gap-2">
+                Download Resume <LuArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+              </span>
             </a>
           </MagneticButton>
         </div>

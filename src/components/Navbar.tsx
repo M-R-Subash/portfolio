@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
+import { LuArrowUpRight, LuMoon, LuSun } from "react-icons/lu";
 
 const SECTIONS = [
   { num: "01", label: "Home", href: "#", id: "about" },
@@ -23,32 +24,9 @@ const HERO_ITEMS = [
 
 function ThemeIcon({ dark }: { dark: boolean }) {
   return dark ? (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4"
-    >
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-    </svg>
+    <LuSun aria-hidden="true" className="h-4 w-4" />
   ) : (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-4 w-4"
-    >
-      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-    </svg>
+    <LuMoon aria-hidden="true" className="h-4 w-4" />
   );
 }
 
@@ -414,9 +392,9 @@ export default function Navbar() {
                     href="/Fresher - Frontend Developer - Subash M R.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition-opacity hover:opacity-60"
+                    className="inline-flex items-center gap-1 transition-opacity hover:opacity-60"
                   >
-                    Resume ↗
+                    Resume <LuArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </a>
                   <a
                     href="https://github.com/M-R-Subash"

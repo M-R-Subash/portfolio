@@ -1,6 +1,7 @@
 import Link from "next/link";
 import MagneticButton from "@/components/home/MagneticButton";
 import CircleFill from "@/components/home/CircleFill";
+import { LuArrowLeft } from "react-icons/lu";
 
 export default function NotFound() {
   return (
@@ -22,7 +23,9 @@ export default function NotFound() {
             className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#141517] px-7 py-3.5 text-sm font-medium text-[#f7f7f5] transition-colors duration-300 hover:text-white dark:bg-[#f2f2ef] dark:text-[#111215] dark:hover:text-white"
           >
             <CircleFill className="bg-[#3b66f5]" />
-            <span className="relative z-10">← Back to Portfolio</span>
+            <span className="relative z-10 flex items-center gap-2">
+              <LuArrowLeft aria-hidden="true" className="h-3.5 w-3.5" /> Back to Portfolio
+            </span>
           </Link>
         </MagneticButton>
       </div>
