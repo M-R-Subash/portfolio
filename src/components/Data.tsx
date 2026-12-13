@@ -27,6 +27,8 @@ export type Project = {
   image: string;
   description: string;
   tools: string;
+  // One line about the hardest part of the build. Edit these in your own words.
+  hardestBug: string;
 };
 
 export type TimelineEntry = {
@@ -65,6 +67,8 @@ export const PROJECTS: Project[] = [
     description:
       "Successfully developed and built all pages utilizing Elementor. Engineered custom single post pages and integrated the Gutenberg block editor with pre-defined design patterns to optimize the blogging workflow, incorporating custom shortcodes where necessary, while executing performance optimizations and bug fixes.",
     tools: "WordPress, Elementor, Gutenberg, Shortcodes",
+    hardestBug:
+      "Every post had to look hand-made. Gutenberg patterns plus shortcodes kept editors free without breaking the layout.",
   },
   {
     name: "YS DESK",
@@ -73,6 +77,8 @@ export const PROJECTS: Project[] = [
     description:
       "Successfully developed and built all pages utilizing Elementor. Engineered custom single post pages and integrated the Gutenberg block editor with pre-defined design patterns to optimize the blogging workflow, incorporating custom shortcodes where necessary, while executing performance optimizations and bug fixes.",
     tools: "WordPress, Elementor, Gutenberg, Shortcodes",
+    hardestBug:
+      "The second site with the same system. The first build's patterns had to become reusable, not copy-pasted.",
   },
   {
     name: "CHENDUR DIGITALS",
@@ -81,6 +87,8 @@ export const PROJECTS: Project[] = [
     description:
       "A professional client WordPress website built and launched from scratch. Integrated Elementor for page construction, Lenis scroll library for buttery-smooth scrolling, configured Google API for secure SMTP email setup, and implemented custom shortcodes for modular functionality.",
     tools: "WordPress, Elementor, Lenis Scroll, Google SMTP API, Shortcodes",
+    hardestBug:
+      "Smooth scroll fought the theme's own anchors. Lenis needed one owner, so the scroll code moved out of the page scripts.",
   },
   {
     name: "YS ACADEMY",
@@ -89,6 +97,8 @@ export const PROJECTS: Project[] = [
     description:
       "Redeveloped and modernized an existing course website with a high-end visual design. Coded custom design solutions, created lightweight, highly optimized course pages featuring interactive brochure downloads, and deployed custom shortcodes for dynamic content displays.",
     tools: "WordPress, CSS3, Custom PHP, Shortcodes, Optimization",
+    hardestBug:
+      "Course pages were heavy. Cutting images and scripts is what made the brochure download feel instant.",
   },
   {
     name: "VINMAGAL",
@@ -97,6 +107,8 @@ export const PROJECTS: Project[] = [
     description:
       "A collaborative Shopify e-commerce project. Managed the full product catalog upload, structured header/footer styling layouts, optimized homepage graphics, and implemented customized template designs.",
     tools: "Shopify, Liquid, E-Commerce, UI Customization",
+    hardestBug:
+      "A full catalog, plus header and footer layouts that had to survive every Shopify template.",
   },
 ];
 

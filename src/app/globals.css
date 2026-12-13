@@ -73,6 +73,78 @@ html.lenis body {
   display: none !important;
 }
 
+/* --- THE DESK: PANEL TOKENS ---
+   One token set, six skins. data-theme="light" flips every panel at once. */
+.desk-panel {
+  --panel-bg: #0b111b;
+  --panel-bg-2: #0e1520;
+  --panel-fg: #c9ccd3;
+  --panel-strong: #f2f4f7;
+  --panel-muted: #8a8f99;
+  --panel-line: rgba(255, 255, 255, 0.1);
+  --panel-chip: rgba(255, 255, 255, 0.06);
+  --panel-accent: #7cc4ff;
+  --panel-accent-ink: #08131c;
+  --panel-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+
+.desk-panel[data-theme="light"] {
+  --panel-bg: #f4efe6;
+  --panel-bg-2: #ece4d6;
+  --panel-fg: #3f3a33;
+  --panel-strong: #17140f;
+  --panel-muted: #7d7466;
+  --panel-line: rgba(23, 20, 15, 0.14);
+  --panel-chip: rgba(23, 20, 15, 0.06);
+  --panel-accent: #1d6ea8;
+  --panel-accent-ink: #f6fbff;
+  --panel-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.55);
+  color-scheme: light;
+}
+
+.desk-panel {
+  background-color: var(--panel-bg);
+  color: var(--panel-fg);
+  box-shadow: var(--panel-shadow);
+}
+
+/* The paper skin keeps a paper feel in both themes. */
+.desk-paper {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 40%);
+}
+
+/* Boot bar for the 3D chunk */
+.boot-bar {
+  animation: boot-fill 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* The dock is late on purpose: the room gets the first 8 seconds. */
+.dock-late {
+  opacity: 0;
+  animation: dock-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 8s forwards;
+}
+
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes boot-fill {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}
+
 .cursor-dot {
   transition:
     left 0.08s linear,
@@ -236,4 +308,191 @@ html.lenis body {
 .cyber-btn:hover .btn-corner-br {
   transform: translate(2px, 2px);
   opacity: 1;
+}
+
+/* --- THE JOURNEY: scroll world page --- */
+.journey {
+  background: #05060a;
+  color: #e3e8f4;
+}
+
+.journey ::selection {
+  background: #7cc4ff;
+  color: #05060a;
+}
+
+.j-mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.j-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid rgba(140, 170, 220, 0.28);
+  padding: 0.8rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c3cee2;
+  background: rgba(10, 16, 26, 0.6);
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.j-btn:hover {
+  color: #f2f6ff;
+  border-color: #7cc4ff;
+  box-shadow: 0 0 34px -10px rgba(124, 196, 255, 0.8);
+  transform: translateY(-2px);
+}
+
+.j-btn-solid {
+  background: #dce9ff;
+  border-color: #dce9ff;
+  color: #05060a;
+}
+
+.j-btn-solid:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #05060a;
+}
+
+.j-card {
+  position: relative;
+  border: 1px solid rgba(140, 170, 220, 0.14);
+  background:
+    linear-gradient(180deg, rgba(20, 27, 42, 0.72), rgba(9, 13, 21, 0.78));
+  backdrop-filter: blur(10px);
+}
+
+.j-card:hover {
+  border-color: rgba(124, 196, 255, 0.4);
+}
+
+.j-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid rgba(140, 170, 220, 0.18);
+  background: rgba(12, 18, 30, 0.65);
+  padding: 0.5rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fadc6;
+}
+
+.j-hair {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, rgba(140, 170, 220, 0.35), transparent);
+}
+
+/* 3D tilt, driven by --rx / --ry written by Tilt.tsx */
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    rgba(124, 196, 255, 0.16),
+    transparent 65%
+  );
+}
+
+.tilt:hover::after {
+  opacity: 1;
+}
+
+/* Slow aura behind the skills grid */
+.j-aura {
+  background: conic-gradient(
+    from 0deg,
+    rgba(124, 196, 255, 0.22),
+    rgba(155, 140, 255, 0.18),
+    rgba(94, 242, 199, 0.16),
+    rgba(124, 196, 255, 0.22)
+  );
+  filter: blur(70px);
+  animation: aura-spin 26s linear infinite;
+}
+
+@keyframes aura-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.j-pulse {
+  animation: j-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes j-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+.j-dot {
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.j-scroll-line {
+  animation: j-scroll-line 2.2s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes j-scroll-line {
+  0% {
+    transform: scaleY(0.15);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.15);
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .j-aura,
+  .j-pulse,
+  .j-scroll-line {
+    animation: none;
+  }
+  .tilt {
+    transform: none;
+  }
 }
