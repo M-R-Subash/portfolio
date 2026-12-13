@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { PROJECTS, type Project } from "./Data";
 import MagneticButton from "./home/MagneticButton";
+import CircleFill from "./home/CircleFill";
 
 export default function Projects() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -184,9 +185,12 @@ export default function Projects() {
                       href={selected.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#141517] px-6 py-3 text-sm font-medium text-[#f7f7f5] transition-transform hover:scale-[1.02] dark:bg-[#f2f2ef] dark:text-[#111215]"
+                      className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#141517] px-6 py-3 text-sm font-medium text-[#f7f7f5] transition-colors duration-300 hover:text-white dark:bg-[#f2f2ef] dark:text-[#111215] dark:hover:text-white"
                     >
-                      Visit Live Site <span aria-hidden="true">↗</span>
+                      <CircleFill className="bg-[#3b66f5]" />
+                      <span className="relative z-10 flex items-center gap-2">
+                        Visit Live Site <span aria-hidden="true">↗</span>
+                      </span>
                     </a>
                   </MagneticButton>
                 </div>

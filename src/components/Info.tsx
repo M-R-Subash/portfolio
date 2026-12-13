@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
+import CircleFill from "./home/CircleFill";
 
 export default function Info() {
   const heroRef = useRef<HTMLElement>(null);
@@ -82,10 +83,13 @@ export default function Info() {
             <MagneticButton>
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#141517] px-7 py-3.5 text-sm font-medium text-[#f7f7f5] transition-transform hover:scale-[1.02] dark:bg-[#f2f2ef] dark:text-[#111215]"
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#141517] px-7 py-3.5 text-sm font-medium text-[#f7f7f5] transition-colors duration-300 hover:text-white dark:bg-[#f2f2ef] dark:text-[#111215] dark:hover:text-white"
               >
-                Selected Work
-                <span aria-hidden="true">↓</span>
+                <CircleFill className="bg-[#3b66f5]" />
+                <span className="relative z-10 flex items-center gap-2.5">
+                  Selected Work
+                  <span aria-hidden="true">↓</span>
+                </span>
               </a>
             </MagneticButton>
 
@@ -94,9 +98,12 @@ export default function Info() {
                 href="/Fresher - Frontend Developer - Subash M R.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/15 px-7 py-3.5 text-sm font-medium transition-colors hover:border-black dark:border-white/20 dark:hover:border-white"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-black/15 px-7 py-3.5 text-sm font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"
               >
-                Resume <span aria-hidden="true">↗</span>
+                <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
+                <span className="relative z-10 flex items-center gap-2">
+                  Resume <span aria-hidden="true">↗</span>
+                </span>
               </a>
             </MagneticButton>
           </motion.div>

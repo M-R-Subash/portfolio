@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import MagneticButton from "./home/MagneticButton";
+import CircleFill from "./home/CircleFill";
 
 const EMAIL = "subashmr1301@gmail.com";
 
@@ -64,9 +65,10 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="grid h-36 w-36 place-items-center rounded-full bg-[#3b66f5] text-sm font-medium text-white shadow-xl transition-transform duration-300 hover:scale-105 sm:h-44 sm:w-44"
+                className="group relative grid h-36 w-36 place-items-center overflow-hidden rounded-full bg-[#3b66f5] text-sm font-medium text-white shadow-xl transition-colors duration-300 hover:text-[#141517] sm:h-44 sm:w-44"
               >
-                {copied ? "Copied!" : "Get in touch"}
+                <CircleFill className="bg-white" />
+                <span className="relative z-10">{copied ? "Copied!" : "Get in touch"}</span>
               </button>
             </MagneticButton>
           </div>
@@ -76,9 +78,10 @@ export default function Footer() {
           <MagneticButton strength={0.2}>
             <a
               href={`mailto:${EMAIL}`}
-              className="inline-flex items-center rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors hover:bg-white hover:text-[#141517]"
+              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517]"
             >
-              {EMAIL}
+              <CircleFill className="bg-white" />
+              <span className="relative z-10">{EMAIL}</span>
             </a>
           </MagneticButton>
 
@@ -87,9 +90,10 @@ export default function Footer() {
               href="/Fresher - Frontend Developer - Subash M R.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors hover:bg-white hover:text-[#141517]"
+              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517]"
             >
-              Download Resume ↗
+              <CircleFill className="bg-white" />
+              <span className="relative z-10">Download Resume ↗</span>
             </a>
           </MagneticButton>
         </div>
