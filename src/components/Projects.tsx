@@ -11,14 +11,28 @@ export default function Projects() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selected, setSelected] = useState<Project | null>(null);
 
-  const cursorX = useMotionValue(0);
-  const cursorY = useMotionValue(0);
+  const cursorX = useMotionValue(-999);
+  const cursorY = useMotionValue(-999);
   const smoothX = useSpring(cursorX, { stiffness: 280, damping: 28, mass: 0.3 });
   const smoothY = useSpring(cursorY, { stiffness: 280, damping: 28, mass: 0.3 });
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    cursorX.set(e.clientX);
-    cursorY.set(e.clientY);
+  useEffect(() => {
+    const onWindowMove = (e: MouseEvent) => {
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
+    };
+    window.addEventListener("mousemove", onWindowMove, { passive: true });
+    return () => window.removeEventListener("mousemove", onWindowMove);
+  }, [cursorX, cursorY]);
+
+  const handleRowEnter = (index: number, e: React.MouseEvent<HTMLButtonElement>) => {
+    if (hoveredIndex === null) {
+      cursorX.set(e.clientX);
+      cursorY.set(e.clientY);
+      smoothX.jump(e.clientX);
+      smoothY.jump(e.clientY);
+    }
+    setHoveredIndex(index);
   };
 
   useEffect(() => {
@@ -31,11 +45,7 @@ export default function Projects() {
   }, [selected]);
 
   return (
-    <section
-      id="projects"
-      onMouseMove={handleMouseMove}
-      className="relative px-6 py-24 sm:px-12 sm:py-32"
-    >
+    <section id="projects" className="relative px-6 py-24 sm:px-12 sm:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex items-end justify-between">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-black/45 dark:text-white/45">
@@ -55,7 +65,7 @@ export default function Projects() {
                 key={project.name}
                 type="button"
                 onClick={() => setSelected(project)}
-                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseEnter={(e) => handleRowEnter(index, e)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 className={`group flex w-full flex-col justify-between gap-4 border-b border-black/15 py-9 text-left transition-opacity duration-300 dark:border-white/15 sm:flex-row sm:items-center sm:py-12 ${
                   isDimmed ? "opacity-35" : "opacity-100"
