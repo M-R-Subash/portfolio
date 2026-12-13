@@ -1,249 +1,80 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { FaEnvelope } from "react-icons/fa";
-import { HiMenu, HiX } from "react-icons/hi";
-import { motion } from "framer-motion";
-import ScrambleText from "./ScrambleText";
+import { useEffect, useState } from "react";
+import MagneticButton from "./home/MagneticButton";
 
-type Theme = "light" | "dark";
+const NAV_ITEMS = [
+  { label: "Work", href: "#projects" },
+  { label: "About", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+];
 
-const THEME_KEY = "portfolio-theme";
+export default function Navbar() {
+  const [dark, setDark] = useState(false);
 
-const Navbar = () => {
-  const [theme, setThemeState] = useState<Theme>("light");
-  const [activeSection, setActiveSection] = useState("about");
-  const [scrolled, setScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [connectHovered, setConnectHovered] = useState(false);
-  const [modeHovered, setModeHovered] = useState(false);
-  const [mobileModeHovered, setMobileModeHovered] = useState(false);
-
-  // Read the theme that the inline script in the layout already applied.
-  // The saved theme only exists in the browser, so it cannot be read during render.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setThemeState(document.documentElement.classList.contains("dark") ? "dark" : "light");
+    setDark(document.documentElement.classList.contains("dark"));
   }, []);
 
   const toggleTheme = () => {
-    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
-    setThemeState(nextTheme);
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
     try {
-      localStorage.setItem(THEME_KEY, nextTheme);
+      localStorage.setItem("portfolio-theme", next ? "dark" : "light");
     } catch {
-      // Ignore storage errors.
+      // Ignore storage errors
     }
   };
-
-  useEffect(() => {
-    // One update per animation frame keeps scrolling smooth.
-    let frame = 0;
-    const handleScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        setScrolled(window.scrollY > 20);
-
-        const sections = ["about", "journey", "education", "skills", "projects"];
-        const currentSection = sections.find((section) => {
-          const element = document.getElementById(section);
-          if (element) {
-            const rect = element.getBoundingClientRect();
-            return rect.top <= 100 && rect.bottom >= 100;
-          }
-          return false;
-        });
-
-        if (currentSection) {
-          setActiveSection(currentSection);
-        }
-      });
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
-  const handleScroll = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      const offset = 80;
-      const elementPosition = element.offsetTop - offset;
-      window.scrollTo({
-        top: elementPosition,
-        behavior: "smooth",
-      });
-      setActiveSection(id);
-      setIsMobileMenuOpen(false);
-    }
-  };
-
-  const navItems = [
-    { id: "about", label: "ABOUT" },
-    { id: "journey", label: "JOURNEY" },
-    { id: "education", label: "EDUCATION" },
-    { id: "skills", label: "SKILLS" },
-    { id: "projects", label: "PROJECTS" },
-  ];
 
   return (
-    <>
-      {/* Fixed Navbar */}
-      <motion.header
-        initial={{ y: -80, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 80, damping: 15 }}
-        style={{ position: "fixed" }}
-        className={`
-          fixed top-0 left-0 right-0 z-50 bg-white/85 dark:bg-zinc-950/80 backdrop-blur-md
-          transition-all duration-300 border-b border-zinc-200 dark:border-zinc-800/80
-          ${scrolled ? "py-2.5 shadow-md dark:shadow-xl bg-white/90 dark:bg-zinc-950/90" : "py-4"}
-        `}
-      >
-        <div className="max-w-[1280px] px-5 m-auto">
-          <div className="flex items-center justify-between">
-            {/* Logo - HUD Style */}
-            <div className="flex items-center cursor-pointer group" onClick={() => handleScroll("about")}>
-              <div className="relative border border-zinc-200 dark:border-zinc-800 px-3 py-2 bg-zinc-100/40 dark:bg-zinc-900/40 rounded-none flex items-center justify-center transition-all duration-300">
-                <span className="absolute -top-[1px] -left-[1px] text-zinc-400 dark:text-zinc-500 font-bold select-none text-[8px] pointer-events-none">
-                  +
-                </span>
-                <span className="absolute -top-[1px] -right-[1px] text-zinc-400 dark:text-zinc-500 font-bold select-none text-[8px] pointer-events-none">
-                  +
-                </span>
-                <span className="absolute -bottom-[1px] -left-[1px] text-zinc-400 dark:text-zinc-500 font-bold select-none text-[8px] pointer-events-none">
-                  +
-                </span>
-                <span className="absolute -bottom-[1px] -right-[1px] text-zinc-400 dark:text-zinc-500 font-bold select-none text-[8px] pointer-events-none">
-                  +
-                </span>
-                <span className="text-zinc-900 dark:text-white font-mono text-xs tracking-[0.2em]">SUBASH //</span>
-              </div>
-            </div>
+    <header className="relative z-40 w-full px-6 py-7 sm:px-12">
+      <div className="mx-auto flex max-w-7xl items-center justify-between">
+        {/* Dennis-style rotating copyright mark + sliding name */}
+        <MagneticButton strength={0.2}>
+          <a href="#" className="group flex items-center gap-1.5 text-sm font-medium tracking-tight">
+            <span className="inline-block transition-transform duration-500 ease-out group-hover:rotate-[360deg]">
+              ©
+            </span>
+            <span className="relative flex h-5 overflow-hidden">
+              <span className="flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
+                Code by Subash
+              </span>
+              <span className="absolute left-0 top-full flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
+                Subash M R
+              </span>
+            </span>
+          </a>
+        </MagneticButton>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-1">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => handleScroll(item.id)}
-                  className={`
-                    relative px-4 py-4 mx-1 font-mono text-xs tracking-widest transition-all duration-300 rounded-none
-                    ${activeSection === item.id ? "text-zinc-900 dark:text-white font-bold" : "text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"}
-                  `}
+        <div className="flex items-center gap-6 sm:gap-9">
+          <nav aria-label="Primary" className="flex items-center gap-6 sm:gap-9">
+            {NAV_ITEMS.map((item) => (
+              <MagneticButton key={item.href} strength={0.25}>
+                <a
+                  href={item.href}
+                  className="group relative flex flex-col items-center text-sm font-medium"
                 >
-                  {item.label}
-                  <span
-                    className={`
-                    absolute bottom-3 left-4 right-4 h-[1px] bg-zinc-900 dark:bg-white transition-all duration-300 transform
-                    ${activeSection === item.id ? "scale-x-100" : "scale-x-0"}
-                  `}
-                  ></span>
-                </button>
-              ))}
-            </nav>
+                  <span>{item.label}</span>
+                  <span className="mt-1 h-1 w-1 scale-0 rounded-full bg-current transition-transform duration-300 ease-out group-hover:scale-100" />
+                </a>
+              </MagneticButton>
+            ))}
+          </nav>
 
-            {/* Desktop Action Buttons */}
-            <div className="hidden lg:flex items-center space-x-3">
-              <button
-                onClick={toggleTheme}
-                onMouseEnter={() => setModeHovered(true)}
-                onMouseLeave={() => setModeHovered(false)}
-                className="cyber-btn border border-zinc-300 dark:border-zinc-600 bg-transparent text-zinc-700 dark:text-zinc-300 px-4 py-2 font-mono text-xs rounded-none"
-              >
-                <span className="btn-corner btn-corner-tl"></span>
-                <span className="btn-corner btn-corner-tr"></span>
-                <span className="btn-corner btn-corner-bl"></span>
-                <span className="btn-corner btn-corner-br"></span>
-                <ScrambleText text={`MODE: ${theme.toUpperCase()}`} trigger={modeHovered} />
-              </button>
-              <a
-                href="mailto:mrsubash1615@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                onMouseEnter={() => setConnectHovered(true)}
-                onMouseLeave={() => setConnectHovered(false)}
-                className="cyber-btn flex items-center space-x-2 border border-zinc-300 dark:border-zinc-600 bg-transparent text-zinc-700 dark:text-zinc-200 px-5 py-2 font-mono text-xs rounded-none"
-              >
-                <span className="btn-corner btn-corner-tl"></span>
-                <span className="btn-corner btn-corner-tr"></span>
-                <span className="btn-corner btn-corner-bl"></span>
-                <span className="btn-corner btn-corner-br"></span>
-                <FaEnvelope className="text-sm text-zinc-500 dark:text-zinc-400" />
-                <span>
-                  <ScrambleText text="CONNECT" trigger={connectHovered} />
-                </span>
-              </a>
-            </div>
-
-            {/* Mobile Controls */}
-            <div className="lg:hidden flex items-center space-x-2">
-              <button
-                onClick={toggleTheme}
-                onMouseEnter={() => setMobileModeHovered(true)}
-                onMouseLeave={() => setMobileModeHovered(false)}
-                className="cyber-btn border border-zinc-200 dark:border-zinc-700 bg-transparent text-zinc-700 dark:text-zinc-300 px-3 py-1.5 font-mono text-[9px] rounded-none"
-              >
-                <span className="btn-corner btn-corner-tl"></span>
-                <span className="btn-corner btn-corner-tr"></span>
-                <span className="btn-corner btn-corner-bl"></span>
-                <span className="btn-corner btn-corner-br"></span>
-                <ScrambleText text={theme.toUpperCase()} trigger={mobileModeHovered} />
-              </button>
-              {/* Mobile Menu Toggle */}
-              <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-white transition-colors duration-200"
-                aria-label="Toggle menu"
-              >
-                {isMobileMenuOpen ? <HiX className="text-2xl" /> : <HiMenu className="text-2xl" />}
-              </button>
-            </div>
-          </div>
+          <MagneticButton strength={0.25}>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+              className="rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black"
+            >
+              {dark ? "Light" : "Dark"}
+            </button>
+          </MagneticButton>
         </div>
-
-        {/* Mobile Navigation Menu */}
-        <div
-          className={`
-            lg:hidden absolute top-full left-0 right-0 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md
-            border-t border-zinc-200 dark:border-zinc-900 shadow-2xl
-            transform transition-all duration-300 ease-out
-            ${isMobileMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-4 opacity-0 pointer-events-none"}
-          `}
-        >
-          <div className="max-w-[1280px] mx-auto px-5 py-4">
-            <div className="space-y-1">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => handleScroll(item.id)}
-                  className={`
-                    w-full text-left px-4 py-3 font-mono text-xs tracking-widest rounded-none
-                    transition-all duration-300
-                    ${
-                      activeSection === item.id
-                        ? "bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-white font-bold border-l border-zinc-900 dark:border-white"
-                        : "text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100/50 dark:hover:bg-zinc-900/50"
-                    }
-                  `}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </motion.header>
-
-      {/* Spacer for fixed navbar */}
-      <div className="h-20 lg:h-24"></div>
-    </>
+      </div>
+    </header>
   );
-};
-
-export default Navbar;
+}

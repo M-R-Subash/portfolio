@@ -1,151 +1,133 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { FaGithub, FaLinkedin, FaArrowUp } from "react-icons/fa";
-import { motion, AnimatePresence } from "framer-motion";
-import ScrollReveal from "./ScrollReveal";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import MagneticButton from "./home/MagneticButton";
 
-const Footer = () => {
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const [year, setYear] = useState<number | null>(null);
+const EMAIL = "subashmr1301@gmail.com";
 
-  useEffect(() => {
-    // Next.js forbids reading the current time during prerender, so read it after mount.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setYear(new Date().getFullYear());
-  }, []);
+export default function Footer() {
+  const [copied, setCopied] = useState(false);
+  const [localTime, setLocalTime] = useState("");
 
   useEffect(() => {
-    let frame = 0;
-    const handleScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        setShowScrollTop(window.scrollY > 300);
-      });
+    const updateTime = () => {
+      try {
+        setLocalTime(
+          new Intl.DateTimeFormat("en-IN", {
+            timeZone: "Asia/Kolkata",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          }).format(new Date()),
+        );
+      } catch {
+        setLocalTime("");
+      }
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    updateTime();
+    const id = window.setInterval(updateTime, 30000);
+    return () => window.clearInterval(id);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Fallback handled by mailto link
+    }
   };
 
-  const socialLinks = [
-    { icon: <FaGithub />, href: "https://github.com/M-R-Subash", label: "GitHub" },
-    { icon: <FaLinkedin />, href: "https://www.linkedin.com/in/m-r-subash-b676a0291", label: "LinkedIn" },
-  ];
-
   return (
-    <>
-      {/* Scroll to top button */}
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
-            whileHover={{ y: -3 }}
-            onClick={scrollToTop}
-            className="cyber-btn fixed bottom-24 right-8 z-50 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white p-3 rounded-none shadow-2xl"
-            aria-label="Scroll to top"
-          >
-            <span className="btn-corner btn-corner-tl"></span>
-            <span className="btn-corner btn-corner-tr"></span>
-            <span className="btn-corner btn-corner-bl"></span>
-            <span className="btn-corner btn-corner-br"></span>
-            <FaArrowUp className="text-sm" />
-          </motion.button>
-        )}
-      </AnimatePresence>
-
-      {/* Main Footer */}
-      <footer
-        id="footer"
-        className="bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-white pt-10 pb-8 relative overflow-hidden transition-all duration-300"
-      >
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Main Animated Content */}
-          <ScrollReveal
-            as="div"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-4xl mx-auto"
-          >
-            {/* Social Links */}
-            <div className="text-center mb-10">
-              <span className="font-mono text-[10px] tracking-[0.2em] text-zinc-500 mb-4 block">
-                {"// TERMINATION_LOGS"}
-              </span>
-              <ScrollReveal
-                as="h2"
-                initial={{ opacity: 0, y: 30, filter: "blur(12px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                className="text-4xl sm:text-6xl lg:text-7xl font-black mb-8 text-zinc-900 dark:text-white tracking-tighter uppercase"
-              >
-                Follow My Journey
-              </ScrollReveal>
-
-              <ScrollReveal
-                as="div"
-                initial="hidden"
-                variants={{
-                  hidden: { opacity: 0 },
-                  visible: {
-                    opacity: 1,
-                    transition: { staggerChildren: 0.12 },
-                  },
-                }}
-                className="flex justify-center space-x-6 sm:space-x-8"
-              >
-                {socialLinks.map((social, index) => (
-                  <motion.a
-                    key={index}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    variants={{
-                      hidden: { opacity: 0, y: 15, scale: 0.8 },
-                      visible: { opacity: 1, y: 0, scale: 1 },
-                    }}
-                    whileHover={{ y: -4 }}
-                    className="cyber-btn text-lg sm:text-xl bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-900 p-3 sm:p-4 rounded-none text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
-                    aria-label={social.label}
-                  >
-                    <span className="btn-corner btn-corner-tl"></span>
-                    <span className="btn-corner btn-corner-tr"></span>
-                    <span className="btn-corner btn-corner-bl"></span>
-                    <span className="btn-corner btn-corner-br"></span>
-                    {social.icon}
-                  </motion.a>
-                ))}
-              </ScrollReveal>
-            </div>
-
-            {/* Accent Separator Line */}
-            <div className="h-[1px] bg-zinc-200 dark:bg-zinc-900 mb-8" />
-
-            {/* Copyright */}
-            <div className="text-center">
-              <p className="text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm font-mono tracking-wider">
-                &copy; {year ?? ""} Subash M R. All rights reserved.
-              </p>
-              <p className="text-zinc-500 text-[10px] mt-2 font-mono">
-                System: Next.js / Tailwind CSS / Framer Motion / Lenis Scroll
-              </p>
-            </div>
-          </ScrollReveal>
+    <footer
+      id="contact"
+      className="relative bg-[#141517] px-6 pb-10 pt-24 text-[#f7f7f5] dark:bg-[#0b0c0e] sm:px-12 sm:pt-32"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="flex items-center gap-5">
+          <div className="relative h-14 w-14 overflow-hidden rounded-full sm:h-20 sm:w-20">
+            <Image src="/profile.webp" alt="Subash M R" fill sizes="80px" className="object-cover" />
+          </div>
+          <h2 className="text-4xl font-medium leading-none tracking-tight sm:text-7xl">
+            Let&apos;s work
+            <br />
+            together
+          </h2>
         </div>
-      </footer>
-    </>
-  );
-};
 
-export default Footer;
+        {/* Hairline divider with overlapping circular magnetic CTA */}
+        <div className="relative my-16 flex items-center justify-end border-b border-white/15 pb-12 sm:my-20">
+          <div className="sm:mr-16">
+            <MagneticButton strength={0.35}>
+              <button
+                type="button"
+                onClick={handleCopy}
+                className="grid h-36 w-36 place-items-center rounded-full bg-[#3b66f5] text-sm font-medium text-white shadow-xl transition-transform duration-300 hover:scale-105 sm:h-44 sm:w-44"
+              >
+                {copied ? "Copied!" : "Get in touch"}
+              </button>
+            </MagneticButton>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <MagneticButton strength={0.2}>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="inline-flex items-center rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors hover:bg-white hover:text-[#141517]"
+            >
+              {EMAIL}
+            </a>
+          </MagneticButton>
+
+          <MagneticButton strength={0.2}>
+            <a
+              href="/Fresher - Frontend Developer - Subash M R.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors hover:bg-white hover:text-[#141517]"
+            >
+              Download Resume ↗
+            </a>
+          </MagneticButton>
+        </div>
+
+        <div className="mt-20 flex flex-col justify-between gap-6 border-t border-white/10 pt-8 text-xs text-white/50 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-8">
+            <div>
+              <p className="uppercase tracking-widest text-white/35">Version</p>
+              <p className="mt-1 text-white/80">2026 © Edition</p>
+            </div>
+            {localTime && (
+              <div>
+                <p className="uppercase tracking-widest text-white/35">Local Time</p>
+                <p className="mt-1 text-white/80">{localTime} IST</p>
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center gap-6 text-white/80">
+            <a
+              href="https://github.com/M-R-Subash"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity hover:opacity-60"
+            >
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/subash-m-r/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity hover:opacity-60"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
