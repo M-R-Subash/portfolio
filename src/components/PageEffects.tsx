@@ -43,6 +43,7 @@ export default function PageEffects() {
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       gestureOrientation: "vertical",
       smoothWheel: true,
+      anchors: { duration: 1.3 },
     });
 
     let rafId = 0;

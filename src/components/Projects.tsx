@@ -98,39 +98,44 @@ export default function Projects() {
       {/* Floating cursor-following preview on desktop */}
       <motion.div
         aria-hidden="true"
-        style={{ left: smoothX, top: smoothY }}
-        initial={false}
-        animate={{
-          scale: hoveredIndex !== null ? 1 : 0,
-          opacity: hoveredIndex !== null ? 1 : 0,
-        }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none fixed z-30 hidden h-[240px] w-[360px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl bg-zinc-900 shadow-2xl md:block"
+        style={{ x: smoothX, y: smoothY }}
+        className="pointer-events-none fixed left-0 top-0 z-30 hidden md:block"
       >
-        <div
-          className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]"
-          style={{
-            transform: `translateY(-${(hoveredIndex ?? 0) * 100}%)`,
+        <motion.div
+          initial={false}
+          animate={{
+            scale: hoveredIndex !== null ? 1 : 0,
+            opacity: hoveredIndex !== null ? 1 : 0,
           }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="relative aspect-[16/8] w-[420px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl bg-zinc-900 shadow-2xl"
         >
-          {PROJECTS.map((project) => (
-            <div key={project.name} className="relative h-full w-full">
-              <Image
-                src={project.image}
-                alt={project.name}
-                fill
-                sizes="360px"
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
+          <div
+            className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]"
+            style={{
+              transform: `translateY(-${(hoveredIndex ?? 0) * 100}%)`,
+            }}
+          >
+            {PROJECTS.map((project) => (
+              <div key={project.name} className="relative h-full w-full">
+                <Image
+                  src={project.image}
+                  alt={project.name}
+                  fill
+                  quality={95}
+                  sizes="800px"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
 
-        <div className="absolute inset-0 grid place-items-center bg-black/15">
-          <span className="grid h-14 w-14 place-items-center rounded-full bg-[#141517] text-xs font-medium text-white shadow-lg">
-            View
-          </span>
-        </div>
+          <div className="absolute inset-0 grid place-items-center bg-black/15">
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-[#141517] text-xs font-medium text-white shadow-lg">
+              View
+            </span>
+          </div>
+        </motion.div>
       </motion.div>
 
       {/* Clean Project Detail Modal */}
