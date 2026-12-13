@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -15,9 +16,6 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["300", "400", "500", "700"],
   display: "swap",
 });
-
-// Set NEXT_PUBLIC_SITE_URL after you deploy, so share links point to your domain.
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://subashm-r.vercel.app";
 
 const DESCRIPTION =
   "Portfolio of Subash M R, a Full Stack Intern at YS Innovation in Coimbatore. Frontend developer working with React, TypeScript, WordPress, WooCommerce and Shopify.";
