@@ -71,10 +71,10 @@ const Preloader = ({ onComplete }: PreloaderProps) => {
 
   return (
     <motion.div
-      initial={{ opacity: 1 }}
+      initial={{ opacity: 1 }} 
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.5, ease: "easeInOut" }}
-      className="fixed inset-0 z-[9999] bg-zinc-950 text-zinc-300 font-mono flex flex-col justify-between p-6 sm:p-12 overflow-hidden select-none"
+      className="preloader-overlay fixed inset-0 z-[9999] bg-zinc-950 text-zinc-300 font-mono flex flex-col justify-between p-6 sm:p-12 overflow-hidden select-none"
     >
       {/* Scanning Line overlay */}
       <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(to_bottom,rgba(18,16,16,0)+50%,rgba(0,0,0,0.25)+50%),linear-gradient(to_right,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_4px,6px_100%] opacity-45" />

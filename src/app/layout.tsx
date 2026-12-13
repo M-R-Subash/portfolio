@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Set the saved theme before paint to avoid a light/dark flash */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{if(localStorage.getItem("portfolio-theme")==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`,
+            __html: `(function(){try{if(localStorage.getItem("portfolio-theme")==="dark"){document.documentElement.classList.add("dark");}var t=localStorage.getItem("portfolio-preloader-loaded-at");if(t&&Date.now()-parseInt(t,10)<864e5){document.documentElement.classList.add("no-preloader");}}catch(e){}})();`,
           }}
         />
       </head>

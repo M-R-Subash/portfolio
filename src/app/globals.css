@@ -22,7 +22,8 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    /* Lenis does the smooth scrolling. A CSS smooth scroll fights it. */
+    scroll-behavior: auto;
   }
 
   body {
@@ -43,6 +44,33 @@
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-zinc-400 dark:bg-zinc-700;
   }
+}
+
+/* --- LENIS REQUIRED CSS --- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Hidden by the inline script when the visitor already saw the boot screen today */
+.no-preloader .preloader-overlay {
+  display: none !important;
 }
 
 .cursor-dot {

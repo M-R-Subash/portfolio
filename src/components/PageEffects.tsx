@@ -17,6 +17,7 @@ const PageEffects = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   // Skip the preloader if the page was opened in the last 24 hours.
+  // The inline script in layout.tsx also hides it before the first paint.
   useEffect(() => {
     try {
       const lastLoaded = localStorage.getItem(PRELOADER_KEY);
@@ -56,7 +57,14 @@ const PageEffects = () => {
     }
     rafId = requestAnimationFrame(raf);
 
+    // Lenis remembers the page height. Images and reveal animations change it,
+    // so tell Lenis the new height, or the scroll stops short of the footer.
+    const resizeObserver = new ResizeObserver(() => lenis.resize());
+    resizeObserver.observe(document.body);
+    window.addEventListener("load", () => lenis.resize());
+
     return () => {
+      resizeObserver.disconnect();
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
