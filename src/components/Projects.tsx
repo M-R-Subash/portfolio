@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "framer-motion";
 import { PROJECTS, type Project } from "./Data";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
@@ -13,8 +20,12 @@ export default function Projects() {
 
   const cursorX = useMotionValue(-999);
   const cursorY = useMotionValue(-999);
-  const smoothX = useSpring(cursorX, { stiffness: 280, damping: 28, mass: 0.3 });
-  const smoothY = useSpring(cursorY, { stiffness: 280, damping: 28, mass: 0.3 });
+  const smoothX = useSpring(cursorX, { stiffness: 260, damping: 26, mass: 0.35 });
+  const smoothY = useSpring(cursorY, { stiffness: 260, damping: 26, mass: 0.35 });
+
+  const velocityX = useVelocity(smoothX);
+  const rawTilt = useTransform(velocityX, [-1800, 0, 1800], [-4.5, 0, 4.5]);
+  const smoothTilt = useSpring(rawTilt, { stiffness: 220, damping: 24 });
 
   useEffect(() => {
     const onWindowMove = (e: MouseEvent) => {
@@ -95,45 +106,48 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Floating cursor-following preview on desktop */}
+      {/* Floating cursor-following studio preview on desktop */}
       <motion.div
         aria-hidden="true"
-        style={{ x: smoothX, y: smoothY }}
+        style={{ x: smoothX, y: smoothY, rotate: smoothTilt }}
         className="pointer-events-none fixed left-0 top-0 z-30 hidden md:block"
       >
         <motion.div
           initial={false}
           animate={{
-            scale: hoveredIndex !== null ? 1 : 0,
+            scale: hoveredIndex !== null ? 1 : 0.85,
             opacity: hoveredIndex !== null ? 1 : 0,
           }}
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="relative aspect-[16/8] w-[420px] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl bg-zinc-900 shadow-2xl"
+          className="w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-black/10 bg-[#f7f7f5]/95 p-2.5 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.45)] backdrop-blur-xl dark:border-white/15 dark:bg-[#18191e]/95"
         >
-          <div
-            className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]"
-            style={{
-              transform: `translateY(-${(hoveredIndex ?? 0) * 100}%)`,
-            }}
-          >
-            {PROJECTS.map((project) => (
-              <div key={project.name} className="relative h-full w-full">
-                <Image
-                  src={project.image}
-                  alt={project.name}
-                  fill
-                  quality={95}
-                  sizes="800px"
-                  className="object-cover"
-                />
-              </div>
-            ))}
+          <div className="flex items-center gap-2 px-1.5 pb-2">
+            <span className="h-2 w-2 rounded-full bg-[#3b66f5]" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/60 dark:text-white/60">
+              0{(hoveredIndex ?? 0) + 1} · {PROJECTS[hoveredIndex ?? 0]?.name}
+            </span>
           </div>
 
-          <div className="absolute inset-0 grid place-items-center bg-black/15">
-            <span className="grid h-14 w-14 place-items-center rounded-full bg-[#141517] text-xs font-medium text-white shadow-lg">
-              View
-            </span>
+          <div className="relative aspect-[16/8] w-full overflow-hidden rounded-xl bg-zinc-900">
+            <div
+              className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]"
+              style={{
+                transform: `translateY(-${(hoveredIndex ?? 0) * 100}%)`,
+              }}
+            >
+              {PROJECTS.map((project) => (
+                <div key={project.name} className="relative h-full w-full">
+                  <Image
+                    src={project.image}
+                    alt={project.name}
+                    fill
+                    quality={95}
+                    sizes="800px"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </motion.div>
