@@ -2,36 +2,73 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
 
 export default function Info() {
   const heroRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
+  const reduceMotion = useReducedMotion();
+
+  const { scrollY, scrollYProgress } = useScroll({
     target: heroRef,
     offset: ["start start", "end start"],
   });
 
   const imageY = useTransform(scrollYProgress, [0, 1], [0, 64]);
-  const marqueeX = useTransform(scrollYProgress, [0, 1], ["0%", "-14%"]);
+
+  // Continuous marquee that glides smoothly and reacts to scroll velocity
+  const baseX = useMotionValue(0);
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 350 });
+  const velocityFactor = useTransform(smoothVelocity, [0, 1200], [0, 3.2], { clamp: false });
+  const direction = useRef(-1);
+
+  useAnimationFrame((_, delta) => {
+    if (reduceMotion) return;
+    const vf = velocityFactor.get();
+    if (vf < 0) direction.current = 1;
+    else if (vf > 0) direction.current = -1;
+
+    let next = baseX.get() + direction.current * 2.8 * (delta / 1000);
+    next += direction.current * Math.abs(vf) * 2.8 * (delta / 1000);
+
+    // Wrap cleanly across two identical halves (-50% to 0%)
+    if (next <= -50) next += 50;
+    if (next > 0) next -= 50;
+    baseX.set(next);
+  });
+
+  const marqueeX = useTransform(baseX, (v) => `${v}%`);
 
   return (
     <section
       ref={heroRef}
       id="about"
-      className="relative flex min-h-[calc(100vh-88px)] flex-col justify-between overflow-hidden pt-8 pb-6 sm:pt-14"
+      className="relative flex min-h-[calc(100vh-88px)] flex-col justify-between overflow-hidden pb-6 pt-8 sm:pt-14"
     >
       <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-12 px-6 sm:px-12 lg:grid-cols-12">
         {/* Left: Portrait with gentle scroll parallax */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-5"
         >
           <div className="relative aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-2xl bg-black/5 dark:bg-white/5">
-            <motion.div style={{ y: imageY }} className="relative h-[112%] w-full -top-[6%]">
+            <motion.div
+              style={{ y: reduceMotion ? 0 : imageY }}
+              className="relative -top-[6%] h-[112%] w-full"
+            >
               <Image
                 src="/profile.webp"
                 alt="Subash M R"
@@ -47,7 +84,7 @@ export default function Info() {
         {/* Right: Clean editorial intro */}
         <div className="lg:col-span-7">
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
             className="text-xs font-medium uppercase tracking-[0.22em] text-black/50 dark:text-white/50"
@@ -56,7 +93,7 @@ export default function Info() {
           </motion.p>
 
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className="mt-5 text-4xl font-medium leading-[1.08] tracking-tight sm:text-6xl lg:text-[4.25rem]"
@@ -65,7 +102,7 @@ export default function Info() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 18 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.22 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-black/65 dark:text-white/65 sm:text-lg"
@@ -75,7 +112,7 @@ export default function Info() {
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
             className="mt-9 flex flex-wrap items-center gap-4"
@@ -113,12 +150,19 @@ export default function Info() {
       {/* Bottom smooth kinetic name band */}
       <div className="mt-12 w-full overflow-hidden border-t border-black/10 pt-4 dark:border-white/10">
         <motion.div
-          style={{ x: marqueeX }}
-          className="flex whitespace-nowrap text-[14vw] font-medium leading-none tracking-tighter text-black/[0.07] select-none dark:text-white/[0.07] sm:text-[9vw]"
+          style={{ x: reduceMotion ? "0%" : marqueeX }}
+          className="flex w-max whitespace-nowrap text-[14vw] font-medium leading-none tracking-tighter text-black/[0.07] select-none dark:text-white/[0.07] sm:text-[9vw]"
         >
-          <span className="pr-10">Subash M R —</span>
-          <span className="pr-10">Subash M R —</span>
-          <span className="pr-10">Subash M R —</span>
+          <div className="flex shrink-0">
+            <span className="pr-10">Subash M R —</span>
+            <span className="pr-10">Subash M R —</span>
+            <span className="pr-10">Subash M R —</span>
+          </div>
+          <div aria-hidden="true" className="flex shrink-0">
+            <span className="pr-10">Subash M R —</span>
+            <span className="pr-10">Subash M R —</span>
+            <span className="pr-10">Subash M R —</span>
+          </div>
         </motion.div>
       </div>
     </section>

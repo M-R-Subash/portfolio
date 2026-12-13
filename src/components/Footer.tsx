@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
 
@@ -12,6 +12,7 @@ export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState("");
+  const reduceMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: footerRef,
@@ -59,7 +60,7 @@ export default function Footer() {
       {/* Curved arc from main section that flattens as the footer reveals */}
       <motion.div
         aria-hidden="true"
-        style={{ scaleY: curveScaleY }}
+        style={{ scaleY: reduceMotion ? 0.28 : curveScaleY }}
         className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[150px] origin-top drop-shadow-[0_30px_35px_rgba(0,0,0,0.35)]"
       >
         <svg
@@ -71,7 +72,7 @@ export default function Footer() {
         </svg>
       </motion.div>
 
-      <motion.div style={{ y }} className="mx-auto max-w-7xl">
+      <motion.div style={{ y: reduceMotion ? 0 : y }} className="mx-auto max-w-7xl">
         <div className="flex items-center gap-5">
           <div className="relative h-14 w-14 overflow-hidden rounded-full sm:h-16 sm:w-16">
             <Image src="/profile.webp" alt="Subash M R" fill sizes="64px" className="object-cover" />
@@ -161,6 +162,22 @@ export default function Footer() {
           </div>
         </div>
       </motion.div>
+
+      <AnimatePresence>
+        {copied && (
+          <motion.div
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.25 }}
+            className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#3b66f5] px-5 py-2.5 text-xs font-medium text-white shadow-xl"
+          >
+            {EMAIL} copied to clipboard
+          </motion.div>
+        )}
+      </AnimatePresence>
     </footer>
   );
 }

@@ -6,6 +6,7 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
   useVelocity,
@@ -17,6 +18,7 @@ import CircleFill from "./home/CircleFill";
 export default function Projects() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selected, setSelected] = useState<Project | null>(null);
+  const reduceMotion = useReducedMotion();
 
   const cursorX = useMotionValue(-999);
   const cursorY = useMotionValue(-999);
@@ -91,6 +93,18 @@ export default function Projects() {
                   </h2>
                 </div>
 
+                {/* Compact preview image on mobile where hover doesn't exist */}
+                <div className="relative aspect-[16/8] w-full overflow-hidden rounded-xl bg-black/5 dark:bg-white/5 md:hidden">
+                  <Image
+                    src={project.image}
+                    alt={project.name}
+                    fill
+                    quality={90}
+                    sizes="92vw"
+                    className="object-cover"
+                  />
+                </div>
+
                 <div className="flex items-center justify-between gap-6 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:group-hover:-translate-x-3">
                   <span className="text-sm text-black/55 dark:text-white/55">{project.tools}</span>
                   <span
@@ -109,7 +123,7 @@ export default function Projects() {
       {/* Floating cursor-following studio preview on desktop */}
       <motion.div
         aria-hidden="true"
-        style={{ x: smoothX, y: smoothY, rotate: smoothTilt }}
+        style={{ x: smoothX, y: smoothY, rotate: reduceMotion ? 0 : smoothTilt }}
         className="pointer-events-none fixed left-0 top-0 z-30 hidden md:block"
       >
         <motion.div
@@ -174,15 +188,21 @@ export default function Projects() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-2xl overflow-hidden rounded-2xl bg-[#f7f7f5] text-[#141517] shadow-2xl dark:bg-[#17181c] dark:text-[#f2f2ef]"
             >
-              <div className="relative aspect-[16/9] w-full bg-black/10">
+              <a
+                href={selected.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative block aspect-[16/8] w-full overflow-hidden bg-black/10"
+              >
                 <Image
                   src={selected.image}
                   alt={selected.name}
                   fill
+                  quality={95}
                   sizes="(max-width: 768px) 100vw, 672px"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-              </div>
+              </a>
 
               <div className="p-6 sm:p-8">
                 <div className="flex items-start justify-between gap-4">

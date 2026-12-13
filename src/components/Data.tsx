@@ -63,7 +63,7 @@ export const PROJECTS: Project[] = [
     link: "https://ysleadgen.com/",
     image: "/ys-leadgen.webp",
     description:
-      "Successfully developed and built all pages utilizing Elementor. Engineered custom single post pages and integrated the Gutenberg block editor with pre-defined design patterns to optimize the blogging workflow, incorporating custom shortcodes where necessary, while executing performance optimizations and bug fixes.",
+      "Lead-generation SaaS marketing site built end-to-end with Elementor, custom single-post templates, Gutenberg block patterns for fast editorial publishing, modular shortcodes, and Core Web Vitals optimizations.",
     tools: "WordPress, Elementor, Gutenberg, Shortcodes",
   },
   {
@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
     link: "https://ysdesk.com/",
     image: "/ys-desk.webp",
     description:
-      "Successfully developed and built all pages utilizing Elementor. Engineered custom single post pages and integrated the Gutenberg block editor with pre-defined design patterns to optimize the blogging workflow, incorporating custom shortcodes where necessary, while executing performance optimizations and bug fixes.",
+      "Customer support platform website engineered with responsive Elementor layouts, reusable Gutenberg blog patterns, custom PHP shortcodes for dynamic sections, and front-end asset tuning for faster page loads.",
     tools: "WordPress, Elementor, Gutenberg, Shortcodes",
   },
   {
