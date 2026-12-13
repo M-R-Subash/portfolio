@@ -1,15 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
 
 const EMAIL = "subashmr1301@gmail.com";
 
 export default function Footer() {
+  const footerRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const [localTime, setLocalTime] = useState("");
+
+  const { scrollYProgress } = useScroll({
+    target: footerRef,
+    offset: ["start end", "end end"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-140, 0]);
+  const curveScaleY = useTransform(scrollYProgress, [0, 1], [1, 0.28]);
 
   useEffect(() => {
     const updateTime = () => {
@@ -43,15 +52,31 @@ export default function Footer() {
 
   return (
     <footer
+      ref={footerRef}
       id="contact"
-      className="relative bg-[#141517] px-6 pb-10 pt-24 text-[#f7f7f5] dark:bg-[#0b0c0e] sm:px-12 sm:pt-32"
+      className="relative z-0 overflow-hidden bg-[#141517] px-6 pb-10 pt-28 text-[#f7f7f5] dark:bg-[#f7f7f5] dark:text-[#141517] sm:px-12 sm:pt-32"
     >
-      <div className="mx-auto max-w-7xl">
+      {/* Curved arc from main section that flattens as the footer reveals */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleY: curveScaleY }}
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[150px] origin-top drop-shadow-[0_30px_35px_rgba(0,0,0,0.35)]"
+      >
+        <svg
+          viewBox="0 0 1440 150"
+          preserveAspectRatio="none"
+          className="h-full w-full fill-[#f7f7f5] dark:fill-[#111215]"
+        >
+          <path d="M0,0 L1440,0 L1440,16 Q720,150 0,16 Z" />
+        </svg>
+      </motion.div>
+
+      <motion.div style={{ y }} className="mx-auto max-w-7xl">
         <div className="flex items-center gap-5">
-          <div className="relative h-14 w-14 overflow-hidden rounded-full sm:h-20 sm:w-20">
-            <Image src="/profile.webp" alt="Subash M R" fill sizes="80px" className="object-cover" />
+          <div className="relative h-14 w-14 overflow-hidden rounded-full sm:h-16 sm:w-16">
+            <Image src="/profile.webp" alt="Subash M R" fill sizes="64px" className="object-cover" />
           </div>
-          <h2 className="text-4xl font-medium leading-none tracking-tight sm:text-7xl">
+          <h2 className="text-4xl font-medium leading-none tracking-tight sm:text-6xl">
             Let&apos;s work
             <br />
             together
@@ -59,18 +84,20 @@ export default function Footer() {
         </div>
 
         {/* Hairline divider with overlapping circular magnetic CTA */}
-        <div className="relative my-16 flex items-center justify-end border-b border-white/15 pb-12 sm:my-20">
-          <div className="sm:mr-16">
-            <MagneticButton strength={0.35}>
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="group relative grid h-36 w-36 place-items-center overflow-hidden rounded-full bg-[#3b66f5] text-sm font-medium text-white shadow-xl transition-colors duration-300 hover:text-[#141517] sm:h-44 sm:w-44"
-              >
-                <CircleFill className="bg-white" />
-                <span className="relative z-10">{copied ? "Copied!" : "Get in touch"}</span>
-              </button>
-            </MagneticButton>
+        <div className="relative my-14 border-b border-white/15 dark:border-black/15 sm:my-16">
+          <div className="flex justify-end sm:pr-16">
+            <div className="translate-y-1/2">
+              <MagneticButton strength={0.35}>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="group relative grid h-28 w-28 place-items-center overflow-hidden rounded-full bg-[#3b66f5] text-sm font-medium text-white shadow-xl transition-colors duration-300 hover:text-[#141517] dark:hover:text-[#f7f7f5] sm:h-36 sm:w-36"
+                >
+                  <CircleFill className="bg-white dark:bg-[#141517]" />
+                  <span className="relative z-10">{copied ? "Copied!" : "Get in touch"}</span>
+                </button>
+              </MagneticButton>
+            </div>
           </div>
         </div>
 
@@ -78,9 +105,9 @@ export default function Footer() {
           <MagneticButton strength={0.2}>
             <a
               href={`mailto:${EMAIL}`}
-              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517]"
+              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517] dark:border-black/20 dark:hover:text-[#f7f7f5]"
             >
-              <CircleFill className="bg-white" />
+              <CircleFill className="bg-white dark:bg-[#141517]" />
               <span className="relative z-10">{EMAIL}</span>
             </a>
           </MagneticButton>
@@ -90,29 +117,31 @@ export default function Footer() {
               href="/Fresher - Frontend Developer - Subash M R.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517]"
+              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517] dark:border-black/20 dark:hover:text-[#f7f7f5]"
             >
-              <CircleFill className="bg-white" />
+              <CircleFill className="bg-white dark:bg-[#141517]" />
               <span className="relative z-10">Download Resume ↗</span>
             </a>
           </MagneticButton>
         </div>
 
-        <div className="mt-20 flex flex-col justify-between gap-6 border-t border-white/10 pt-8 text-xs text-white/50 sm:flex-row sm:items-center">
+        <div className="mt-16 flex flex-col justify-between gap-6 border-t border-white/10 pt-6 text-xs text-white/50 dark:border-black/10 dark:text-black/50 sm:flex-row sm:items-center">
           <div className="flex items-center gap-8">
             <div>
-              <p className="uppercase tracking-widest text-white/35">Version</p>
-              <p className="mt-1 text-white/80">2026 © Edition</p>
+              <p className="uppercase tracking-widest text-white/35 dark:text-black/40">Version</p>
+              <p className="mt-1 text-white/80 dark:text-black/80">2026 © Edition</p>
             </div>
             {localTime && (
               <div>
-                <p className="uppercase tracking-widest text-white/35">Local Time</p>
-                <p className="mt-1 text-white/80">{localTime} IST</p>
+                <p className="uppercase tracking-widest text-white/35 dark:text-black/40">
+                  Local Time
+                </p>
+                <p className="mt-1 text-white/80 dark:text-black/80">{localTime} IST</p>
               </div>
             )}
           </div>
 
-          <div className="flex items-center gap-6 text-white/80">
+          <div className="flex items-center gap-6 text-white/80 dark:text-black/80">
             <a
               href="https://github.com/M-R-Subash"
               target="_blank"
@@ -131,7 +160,7 @@ export default function Footer() {
             </a>
           </div>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }

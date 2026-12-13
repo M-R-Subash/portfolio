@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <PageEffects />
       <Navbar />
-      <main className="relative overflow-x-clip">
+      <main className="relative z-10 overflow-x-clip bg-[#f7f7f5] dark:bg-[#111215]">
         <Info />
         <Projects />
         <Experience />
