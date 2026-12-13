@@ -11,14 +11,16 @@ import {
   useTransform,
   useVelocity,
 } from "framer-motion";
-import { PROJECTS, type Project } from "./Data";
+import { PROJECTS } from "./Data";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
 
 export default function Projects() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [selected, setSelected] = useState<Project | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const reduceMotion = useReducedMotion();
+
+  const selected = selectedIndex !== null ? PROJECTS[selectedIndex] : null;
 
   const cursorX = useMotionValue(-999);
   const cursorY = useMotionValue(-999);
@@ -49,13 +51,16 @@ export default function Projects() {
   };
 
   useEffect(() => {
-    if (!selected) return;
+    if (selectedIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelected(null);
+      if (e.key === "Escape") setSelectedIndex(null);
+      if (e.key === "ArrowRight") setSelectedIndex((i) => (i === null ? 0 : (i + 1) % PROJECTS.length));
+      if (e.key === "ArrowLeft")
+        setSelectedIndex((i) => (i === null ? 0 : (i - 1 + PROJECTS.length) % PROJECTS.length));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [selected]);
+  }, [selectedIndex]);
 
   return (
     <section id="projects" className="relative px-6 py-24 sm:px-12 sm:py-32">
@@ -77,7 +82,7 @@ export default function Projects() {
               <button
                 key={project.name}
                 type="button"
-                onClick={() => setSelected(project)}
+                onClick={() => setSelectedIndex(index)}
                 onMouseEnter={(e) => handleRowEnter(index, e)}
                 onMouseLeave={() => setHoveredIndex(null)}
                 className={`group flex w-full flex-col justify-between gap-4 border-b border-black/15 py-9 text-left transition-opacity duration-300 dark:border-white/15 sm:flex-row sm:items-center sm:py-12 ${
@@ -174,7 +179,7 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            onClick={() => setSelected(null)}
+            onClick={() => setSelectedIndex(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm sm:p-6"
           >
             <motion.div
@@ -208,7 +213,7 @@ export default function Projects() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="font-mono text-xs text-black/50 dark:text-white/50">
-                      {selected.tools}
+                      0{(selectedIndex ?? 0) + 1} / 0{PROJECTS.length} · {selected.tools}
                     </p>
                     <h3 className="mt-1.5 text-2xl font-medium tracking-tight sm:text-3xl">
                       {selected.name}
@@ -216,7 +221,7 @@ export default function Projects() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setSelected(null)}
+                    onClick={() => setSelectedIndex(null)}
                     aria-label="Close modal"
                     className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-black/15 text-sm transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black"
                   >
@@ -228,7 +233,37 @@ export default function Projects() {
                   {selected.description}
                 </p>
 
-                <div className="mt-7 flex items-center justify-end gap-3">
+                {selected.highlight && (
+                  <p className="mt-4 border-l-2 border-[#3b66f5] pl-3.5 text-xs leading-relaxed text-black/65 dark:text-white/65 sm:text-sm">
+                    <span className="font-medium text-black dark:text-white">Highlight: </span>
+                    {selected.highlight}
+                  </p>
+                )}
+
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-5 dark:border-white/10">
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedIndex((i) => (i === null ? 0 : (i - 1 + PROJECTS.length) % PROJECTS.length))
+                      }
+                      aria-label="Previous project"
+                      className="rounded-full border border-black/15 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black"
+                    >
+                      ← Prev
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedIndex((i) => (i === null ? 0 : (i + 1) % PROJECTS.length))
+                      }
+                      aria-label="Next project"
+                      className="rounded-full border border-black/15 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black"
+                    >
+                      Next →
+                    </button>
+                  </div>
+
                   <MagneticButton strength={0.2}>
                     <a
                       href={selected.link}

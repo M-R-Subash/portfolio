@@ -1,9 +1,19 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { experienceData } from "./Data";
 
 export default function Experience() {
+  const listRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 80%", "end 55%"],
+  });
+  const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
   return (
     <section id="experience" className="px-6 py-24 sm:px-12 sm:py-32">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 border-t border-black/15 pt-16 dark:border-white/15 lg:grid-cols-12">
@@ -16,11 +26,11 @@ export default function Experience() {
           </h2>
         </div>
 
-        <div className="space-y-12 lg:col-span-8">
+        <div ref={listRef} className="space-y-12 lg:col-span-8">
           {experienceData.map((item) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -40,19 +50,32 @@ export default function Experience() {
               </div>
 
               {item.projects && (
-                <ul className="mt-8 divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
-                  {item.projects.map((bullet, idx) => (
-                    <li
-                      key={bullet}
-                      className="flex items-baseline gap-6 py-4 text-sm leading-relaxed text-black/75 dark:text-white/75 sm:text-base"
-                    >
-                      <span className="font-mono text-xs text-black/35 dark:text-white/35">
-                        0{idx + 1}
-                      </span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="relative mt-8 pl-6">
+                  {/* Track + live scroll-linked progress line */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 top-0 w-px bg-black/10 dark:bg-white/10"
+                  />
+                  <motion.span
+                    aria-hidden="true"
+                    style={{ scaleY: reduceMotion ? 1 : lineScale }}
+                    className="absolute bottom-0 left-0 top-0 w-[1.5px] origin-top bg-[#3b66f5]"
+                  />
+
+                  <ul className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10">
+                    {item.projects.map((bullet, idx) => (
+                      <li
+                        key={bullet}
+                        className="flex items-baseline gap-6 py-4 text-sm leading-relaxed text-black/75 dark:text-white/75 sm:text-base"
+                      >
+                        <span className="font-mono text-xs text-black/35 dark:text-white/35">
+                          0{idx + 1}
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </motion.div>
           ))}

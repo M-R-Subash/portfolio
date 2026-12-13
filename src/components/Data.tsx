@@ -27,6 +27,7 @@ export type Project = {
   image: string;
   description: string;
   tools: string;
+  highlight?: string;
 };
 
 export type TimelineEntry = {
@@ -65,6 +66,7 @@ export const PROJECTS: Project[] = [
     description:
       "Lead-generation SaaS marketing site built end-to-end with Elementor, custom single-post templates, Gutenberg block patterns for fast editorial publishing, modular shortcodes, and Core Web Vitals optimizations.",
     tools: "WordPress, Elementor, Gutenberg, Shortcodes",
+    highlight: "Built reusable Gutenberg block patterns & custom shortcodes to speed up blog publishing.",
   },
   {
     name: "YS DESK",
@@ -73,6 +75,7 @@ export const PROJECTS: Project[] = [
     description:
       "Customer support platform website engineered with responsive Elementor layouts, reusable Gutenberg blog patterns, custom PHP shortcodes for dynamic sections, and front-end asset tuning for faster page loads.",
     tools: "WordPress, Elementor, Gutenberg, Shortcodes",
+    highlight: "Unified custom single-post layouts and trimmed heavy front-end assets across landing pages.",
   },
   {
     name: "CHENDUR DIGITALS",
@@ -81,6 +84,7 @@ export const PROJECTS: Project[] = [
     description:
       "A professional client WordPress website built and launched from scratch. Integrated Elementor for page construction, Lenis scroll library for buttery-smooth scrolling, configured Google API for secure SMTP email setup, and implemented custom shortcodes for modular functionality.",
     tools: "WordPress, Elementor, Lenis Scroll, Google SMTP API, Shortcodes",
+    highlight: "Paired Lenis smooth scrolling with secure Google API SMTP delivery for reliable lead forms.",
   },
   {
     name: "YS ACADEMY",
@@ -89,6 +93,7 @@ export const PROJECTS: Project[] = [
     description:
       "Redeveloped and modernized an existing course website with a high-end visual design. Coded custom design solutions, created lightweight, highly optimized course pages featuring interactive brochure downloads, and deployed custom shortcodes for dynamic content displays.",
     tools: "WordPress, CSS3, Custom PHP, Shortcodes, Optimization",
+    highlight: "Replaced bloated legacy layouts with lightweight custom CSS3 templates and brochure flows.",
   },
   {
     name: "VINMAGAL",
@@ -97,6 +102,7 @@ export const PROJECTS: Project[] = [
     description:
       "A collaborative Shopify e-commerce project. Managed the full product catalog upload, structured header/footer styling layouts, optimized homepage graphics, and implemented customized template designs.",
     tools: "Shopify, Liquid, E-Commerce, UI Customization",
+    highlight: "Customized Liquid templates, navigation hierarchy, and optimized storefront imagery.",
   },
 ];
 

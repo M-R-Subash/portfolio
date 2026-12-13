@@ -83,14 +83,24 @@ export default function Info() {
 
         {/* Right: Clean editorial intro */}
         <div className="lg:col-span-7">
-          <motion.p
+          <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="text-xs font-medium uppercase tracking-[0.22em] text-black/50 dark:text-white/50"
+            className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium uppercase tracking-[0.22em] text-black/50 dark:text-white/50"
           >
-            Located in Coimbatore, India
-          </motion.p>
+            <span>Located in Coimbatore, India</span>
+            <span aria-hidden="true" className="text-black/20 dark:text-white/20">
+              ·
+            </span>
+            <span className="inline-flex items-center gap-2 text-black/70 dark:text-white/70">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              Open to work
+            </span>
+          </motion.div>
 
           <motion.h1
             initial={reduceMotion ? false : { opacity: 0, y: 24 }}
