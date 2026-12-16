@@ -42,14 +42,19 @@ const CARD_VARIANTS = {
 
 export default function Projects() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [slideImages, setSlideImages] = useState(false);
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const reduceMotion = useReducedMotion();
   const modalRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const hoverTimerRef = useRef<number | null>(null);
   const idleTimerRef = useRef<number | null>(null);
+  const leaveTimerRef = useRef<number | null>(null);
   const lastMouseRef = useRef<{ x: number; y: number } | null>(null);
+  const rawPointerRef = useRef<{ x: number; y: number } | null>(null);
   const borderAnimRef = useRef<ReturnType<typeof animate> | null>(null);
 
   const selected = selectedIndex !== null ? PROJECTS[selectedIndex] : null;
@@ -76,9 +81,36 @@ export default function Projects() {
   const leftAngle = useTransform(borderProgress, (v) => `${360 - v * 180}deg`);
   const borderGradient = useMotionTemplate`conic-gradient(from 0deg, #3b66f5 0deg, #3b66f5 ${rightAngle}, transparent ${rightAngle}, transparent ${leftAngle}, #3b66f5 ${leftAngle}, #3b66f5 360deg)`;
 
+  const applyClampedPosition = useCallback(
+    (rawX: number, rawY: number, jump = false) => {
+      const card = cardRef.current;
+      const halfW = (card && card.offsetWidth > 0 ? card.offsetWidth : 440) / 2;
+      const halfH = (card && card.offsetHeight > 0 ? card.offsetHeight : 260) / 2;
+      const pad = 20;
+
+      const clampAxis = (val: number, half: number, viewport: number) => {
+        const min = half + pad;
+        const max = viewport - half - pad;
+        if (min > max) return viewport / 2;
+        return Math.min(Math.max(val, min), max);
+      };
+
+      const nextX = clampAxis(rawX, halfW, window.innerWidth);
+      const nextY = clampAxis(rawY, halfH, window.innerHeight);
+
+      cursorX.set(nextX);
+      cursorY.set(nextY);
+      if (jump) {
+        smoothX.jump(nextX);
+        smoothY.jump(nextY);
+      }
+    },
+    [cursorX, cursorY, smoothX, smoothY],
+  );
+
   const handleSectionMove = (e: React.MouseEvent<HTMLElement>) => {
-    cursorX.set(e.clientX);
-    cursorY.set(e.clientY);
+    rawPointerRef.current = { x: e.clientX, y: e.clientY };
+    applyClampedPosition(e.clientX, e.clientY);
   };
 
   const resetHoverProgress = useCallback(() => {
@@ -120,13 +152,16 @@ export default function Projects() {
   );
 
   const handleRowEnter = (index: number, e: React.MouseEvent<HTMLButtonElement>) => {
-    if (hoveredIndex === null) {
-      cursorX.set(e.clientX);
-      cursorY.set(e.clientY);
-      smoothX.jump(e.clientX);
-      smoothY.jump(e.clientY);
+    if (leaveTimerRef.current !== null) {
+      window.clearTimeout(leaveTimerRef.current);
+      leaveTimerRef.current = null;
     }
+    const enteringFresh = hoveredIndex === null;
+    rawPointerRef.current = { x: e.clientX, y: e.clientY };
+    applyClampedPosition(e.clientX, e.clientY, enteringFresh);
     lastMouseRef.current = { x: e.clientX, y: e.clientY };
+    setSlideImages(!enteringFresh);
+    setActiveImageIndex(index);
     setHoveredIndex(index);
     setExpandedIndex(null);
     scheduleIdleLoader(index);
@@ -143,13 +178,40 @@ export default function Projects() {
   const handleRowLeave = () => {
     clearAllHoverTimers();
     lastMouseRef.current = null;
-    setHoveredIndex(null);
-    setExpandedIndex(null);
+    if (leaveTimerRef.current !== null) {
+      window.clearTimeout(leaveTimerRef.current);
+    }
+    leaveTimerRef.current = window.setTimeout(() => {
+      leaveTimerRef.current = null;
+      setHoveredIndex(null);
+      setExpandedIndex(null);
+    }, 40);
   };
+
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || hoveredIndex === null) return;
+
+    const reClamp = () => {
+      const ptr = rawPointerRef.current;
+      if (ptr) applyClampedPosition(ptr.x, ptr.y);
+    };
+
+    const observer = new ResizeObserver(reClamp);
+    observer.observe(card);
+    window.addEventListener("resize", reClamp);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", reClamp);
+    };
+  }, [hoveredIndex, applyClampedPosition]);
 
   useEffect(() => {
     return () => {
       clearAllHoverTimers();
+      if (leaveTimerRef.current !== null) {
+        window.clearTimeout(leaveTimerRef.current);
+      }
     };
   }, [clearAllHoverTimers]);
 
@@ -201,7 +263,12 @@ export default function Projects() {
                 key={project.name}
                 type="button"
                 onClick={() => {
+                  if (leaveTimerRef.current !== null) {
+                    window.clearTimeout(leaveTimerRef.current);
+                    leaveTimerRef.current = null;
+                  }
                   clearAllHoverTimers();
+                  setHoveredIndex(null);
                   setExpandedIndex(null);
                   setSelectedIndex(index);
                 }}
@@ -252,6 +319,7 @@ export default function Projects() {
         className="pointer-events-none fixed left-0 top-0 z-30 hidden md:block"
       >
         <motion.div
+          ref={cardRef}
           initial={false}
           animate={{
             width: expandedIndex !== null && expandedIndex === hoveredIndex ? 540 : 440,
@@ -277,12 +345,12 @@ export default function Projects() {
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#3b66f5]" />
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/60 dark:text-white/60">
-                0{(hoveredIndex ?? 0) + 1} · {PROJECTS[hoveredIndex ?? 0]?.name}
+                0{activeImageIndex + 1} · {PROJECTS[activeImageIndex]?.name}
               </span>
             </div>
             {expandedIndex !== null && expandedIndex === hoveredIndex ? (
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#3b66f5]">
-                {PROJECTS[hoveredIndex ?? 0]?.category}
+                {PROJECTS[activeImageIndex]?.category}
               </span>
             ) : (
               hoveredIndex !== null && (
@@ -295,9 +363,13 @@ export default function Projects() {
 
           <div className="relative aspect-[16/8] w-full overflow-hidden rounded-xl bg-zinc-900">
             <div
-              className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]"
+              className={`h-full w-full ${
+                slideImages
+                  ? "transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)]"
+                  : ""
+              }`}
               style={{
-                transform: `translateY(-${(hoveredIndex ?? 0) * 100}%)`,
+                transform: `translateY(-${activeImageIndex * 100}%)`,
               }}
             >
               {PROJECTS.map((project) => (
