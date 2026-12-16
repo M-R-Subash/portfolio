@@ -150,7 +150,7 @@ export default function Navbar() {
           ],
         },
         {
-          duration: 1100,
+          duration: 550,
           easing: "cubic-bezier(0.22, 1, 0.36, 1)",
           pseudoElement: "::view-transition-new(root)",
         },
@@ -197,10 +197,10 @@ export default function Navbar() {
                 <MagneticButton key={item.href} strength={0.25}>
                   <a
                     href={item.href}
-                    className="group relative flex flex-col items-center text-sm font-medium"
+                    className="group relative flex items-center text-sm font-medium"
                   >
                     <span>{item.label}</span>
-                    <span className="mt-1 h-1 w-1 scale-0 rounded-full bg-current transition-transform duration-300 ease-out group-hover:scale-100" />
+                    <span className="pointer-events-none absolute -bottom-2 left-1/2 h-1 w-1 -translate-x-1/2 scale-0 rounded-full bg-current transition-transform duration-300 ease-out group-hover:scale-100" />
                   </a>
                 </MagneticButton>
               ))}
@@ -214,7 +214,7 @@ export default function Navbar() {
                 className="group relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-black/15 transition-colors duration-300 hover:border-transparent hover:text-white dark:border-white/20 dark:hover:text-black"
               >
                 <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
-                <span className="relative z-10">
+                <span className="relative z-10 flex items-center justify-center">
                   <ThemeIcon dark={dark} />
                 </span>
               </button>
@@ -273,7 +273,7 @@ export default function Navbar() {
                   className="group relative grid h-8 w-8 place-items-center overflow-hidden rounded-full border border-black/10 transition-colors duration-300 hover:border-transparent hover:text-white dark:border-white/15 dark:hover:text-black"
                 >
                   <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
-                  <span className="relative z-10">
+                  <span className="relative z-10 flex items-center justify-center">
                     <ThemeIcon dark={dark} />
                   </span>
                 </button>

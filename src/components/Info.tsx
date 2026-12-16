@@ -40,7 +40,13 @@ export default function Info() {
   const direction = useRef(-1);
 
   useAnimationFrame((_, delta) => {
-    if (reduceMotion || !heroInView) return;
+    if (
+      reduceMotion ||
+      !heroInView ||
+      document.documentElement.classList.contains("theme-switching")
+    ) {
+      return;
+    }
     const vf = velocityFactor.get();
     // Scroll down (vf > 0) reverses marquee right (+1); scroll up (vf < 0) moves left (-1)
     if (vf > 0.05) direction.current = 1;

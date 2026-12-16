@@ -46,7 +46,7 @@ export default function MagneticButton({
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       style={{ x: springX, y: springY }}
-      className={`inline-block ${className}`}
+      className={`inline-flex items-center justify-center ${className}`}
     >
       {children}
     </motion.div>
