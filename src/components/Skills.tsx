@@ -31,7 +31,7 @@ export default function Skills() {
   return (
     <section id="skills" className="px-6 py-24 sm:px-12 sm:py-32">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 border-t border-black/15 pt-16 dark:border-white/15 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+        <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-black/45 dark:text-white/45">
             Capabilities
           </p>
@@ -102,7 +102,7 @@ export default function Skills() {
           </div>
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-8 lg:min-h-[370px]">
           <AnimatePresence mode="wait">
             {tab === "tech" ? (
               <motion.div
@@ -111,12 +111,12 @@ export default function Skills() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10"
+                className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10 lg:grid lg:h-[370px] lg:grid-rows-3"
               >
                 {TECH_GROUPS.map((group) => (
                   <div
                     key={group.num}
-                    className="grid grid-cols-1 gap-5 py-7 sm:grid-cols-12 sm:items-baseline"
+                    className="grid grid-cols-1 gap-5 py-7 sm:grid-cols-12 sm:items-center lg:py-0"
                   >
                     <div className="flex items-baseline gap-3 sm:col-span-4">
                       <span className="font-mono text-xs text-black/35 dark:text-white/35">
@@ -179,16 +179,19 @@ export default function Skills() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10"
+                className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10 lg:grid lg:h-[370px] lg:grid-rows-5"
               >
                 {softSkills.map((skill, idx) => (
                   <div
                     key={skill.name}
-                    className="group flex flex-col justify-between gap-2 py-5 transition-opacity duration-300 sm:flex-row sm:items-center"
+                    className="group flex flex-col justify-between gap-2 py-5 transition-opacity duration-300 sm:flex-row sm:items-center lg:py-0"
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3.5">
                       <span className="font-mono text-xs text-black/35 dark:text-white/35">
                         0{idx + 1}
+                      </span>
+                      <span className="text-[#3b66f5]/80 transition-transform duration-300 group-hover:scale-110 [&>svg]:h-4 [&>svg]:w-4">
+                        {skill.icon}
                       </span>
                       <span className="text-base font-medium tracking-tight sm:text-lg">
                         {skill.name}

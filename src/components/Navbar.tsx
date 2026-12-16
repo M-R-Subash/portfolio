@@ -161,7 +161,7 @@ export default function Navbar() {
           y: scrolled ? -16 : 0,
         }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className={`relative z-40 w-full px-6 py-7 sm:px-12 ${
+        className={`relative z-40 w-full px-5 py-6 sm:px-12 sm:py-7 ${
           scrolled ? "pointer-events-none" : "pointer-events-auto"
         }`}
       >
@@ -180,8 +180,8 @@ export default function Navbar() {
             </span>
           </a>
 
-          <div className="flex items-center gap-6 sm:gap-9">
-            <nav aria-label="Primary" className="flex items-center gap-6 sm:gap-9">
+          <div className="flex items-center gap-3 sm:gap-9">
+            <nav aria-label="Primary" className="hidden items-center gap-9 sm:flex">
               {HERO_ITEMS.map((item) => (
                 <MagneticButton key={item.href} strength={0.25}>
                   <a
@@ -208,6 +208,18 @@ export default function Navbar() {
                 </span>
               </button>
             </MagneticButton>
+
+            {/* Mobile Menu trigger visible right in the Hero top bar */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-expanded={menuOpen}
+              aria-label="Open navigation menu"
+              className="inline-flex items-center gap-2 rounded-full border border-black/15 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black sm:hidden"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#3b66f5]" />
+              <span>Menu</span>
+            </button>
           </div>
         </div>
       </motion.header>

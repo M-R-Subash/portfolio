@@ -17,7 +17,7 @@ export default function Experience() {
   return (
     <section id="experience" className="px-6 py-24 sm:px-12 sm:py-32">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 border-t border-black/15 pt-16 dark:border-white/15 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+        <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-black/45 dark:text-white/45">
             Experience
           </p>

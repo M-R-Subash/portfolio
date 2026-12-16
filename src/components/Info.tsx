@@ -64,14 +64,18 @@ export default function Info() {
       className="relative flex min-h-[calc(100vh-88px)] flex-col justify-between overflow-hidden pb-6 pt-8 sm:pt-14"
     >
       <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-12 px-6 sm:px-12 lg:grid-cols-12">
-        {/* Left: Portrait with gentle scroll parallax */}
+        {/* Left: Portrait with clip-path curtain reveal & scroll parallax */}
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          initial={
+            reduceMotion
+              ? false
+              : { opacity: 0, clipPath: "inset(100% 0% 0% 0% round 1rem)" }
+          }
+          animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 1rem)" }}
+          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
           className="lg:col-span-5"
         >
-          <div className="relative aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-2xl bg-black/5 dark:bg-white/5">
+          <div className="group relative aspect-[4/5] w-full max-w-[22rem] overflow-hidden rounded-2xl bg-black/5 dark:bg-white/5">
             <motion.div
               style={{ y: reduceMotion ? 0 : imageY }}
               className="relative -top-[6%] h-[112%] w-full"
@@ -82,7 +86,7 @@ export default function Info() {
                 fill
                 priority
                 sizes="(max-width: 1024px) 90vw, 360px"
-                className="object-cover"
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </motion.div>
           </div>

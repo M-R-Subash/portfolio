@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { educationData } from "./Data";
+import { LuPlus } from "react-icons/lu";
 
 export default function Education() {
   const [openId, setOpenId] = useState<number | null>(null);
@@ -11,7 +12,7 @@ export default function Education() {
   return (
     <section id="education" className="px-6 py-24 sm:px-12 sm:py-32">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 border-t border-black/15 pt-16 dark:border-white/15 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+        <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-black/45 dark:text-white/45">
             Education
           </p>
@@ -57,9 +58,11 @@ export default function Education() {
                     {hasDetails && (
                       <span
                         aria-hidden="true"
-                        className="ml-1 inline-block w-3 text-center text-sm text-black/40 transition-colors group-hover:text-current dark:text-white/40"
+                        className={`ml-1 inline-flex h-4 w-4 items-center justify-center text-black/45 transition-transform duration-300 group-hover:text-current dark:text-white/45 ${
+                          isOpen ? "rotate-45" : "rotate-0"
+                        }`}
                       >
-                        {isOpen ? "−" : "+"}
+                        <LuPlus className="h-3.5 w-3.5" />
                       </span>
                     )}
                   </div>

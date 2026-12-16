@@ -383,7 +383,10 @@ export default function Projects() {
               </div>
 
               {/* Split Case-Study Body */}
-              <div className="relative flex-1 overflow-y-auto px-6 py-5 sm:px-12 lg:flex lg:items-center lg:overflow-hidden">
+              <div
+                data-lenis-prevent
+                className="relative min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-6 py-5 sm:px-12 lg:flex lg:items-center lg:overflow-hidden"
+              >
                 <div className="mx-auto w-full max-w-7xl">
                   <AnimatePresence mode="wait" custom={direction}>
                     <motion.div
@@ -431,7 +434,7 @@ export default function Projects() {
                       </div>
 
                       {/* Right: Full Screenshot + Overlapping Circular Magnetic CTA */}
-                      <div className="relative pb-8 lg:col-span-7 lg:pb-0">
+                      <div className="relative pb-10 lg:col-span-7 lg:pb-0">
                         <a
                           href={selected.link}
                           target="_blank"
