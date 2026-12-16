@@ -17,11 +17,11 @@ export const clientConfig = {
     process.env.NEXT_PUBLIC_AVAILABILITY_TEXT?.trim() ||
     (isWorking ? "Currently working" : "Open to work"),
   currentRole:
-    process.env.NEXT_PUBLIC_CURRENT_ROLE?.trim() || "Full Stack Intern",
+    process.env.NEXT_PUBLIC_CURRENT_ROLE?.trim() || "Full Stack Developer",
   currentCompany:
     process.env.NEXT_PUBLIC_CURRENT_COMPANY?.trim() ||
     "YS Innovation, Coimbatore",
   workExperience:
-    process.env.NEXT_PUBLIC_WORK_EXPERIENCE?.trim() || "2026 Jan - Present",
+    process.env.NEXT_PUBLIC_WORK_EXPERIENCE?.trim() || "Jul 2026 - Present",
   lastUpdated: process.env.NEXT_PUBLIC_LAST_UPDATED?.trim() || "Dec 2026",
 } as const;
