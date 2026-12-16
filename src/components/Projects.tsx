@@ -41,7 +41,7 @@ export default function Projects() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const reduceMotion = useReducedMotion();
-  const modalRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLElement>(null);
   const hoverTimerRef = useRef<number | null>(null);
 
   const selected = selectedIndex !== null ? PROJECTS[selectedIndex] : null;
@@ -119,7 +119,19 @@ export default function Projects() {
 
   return (
     <section id="projects" className="relative px-6 py-24 sm:px-12 sm:py-32">
-      <div className="mx-auto max-w-7xl">
+      <motion.div
+        animate={
+          reduceMotion
+            ? undefined
+            : {
+                y: selected ? -16 : 0,
+                scale: selected ? 0.97 : 1,
+                opacity: selected ? 0.4 : 1,
+              }
+        }
+        transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+        className="mx-auto max-w-7xl origin-top"
+      >
         <div className="mb-10 flex items-end justify-between">
           <h2 className="text-xs font-medium uppercase tracking-[0.22em] text-black/45 dark:text-white/45">
             Selected Work ({PROJECTS.length})
@@ -182,7 +194,7 @@ export default function Projects() {
             );
           })}
         </div>
-      </div>
+      </motion.div>
 
       {/* Floating cursor-following studio preview on desktop (expands smoothly after 2s hover) */}
       <motion.div
@@ -275,100 +287,60 @@ export default function Projects() {
         </motion.div>
       </motion.div>
 
-      {/* Clean Project Detail Modal */}
+      {/* Option 2: Full-Width Bottom Case-Study Sheet with Curved Top Arc */}
       <AnimatePresence>
         {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setSelectedIndex(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm sm:p-6"
-          >
+          <>
             <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+              onClick={() => setSelectedIndex(null)}
+              className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs"
+            />
+
+            <motion.aside
               ref={modalRef}
               role="dialog"
               aria-modal="true"
               aria-label={selected.name}
-              initial={{ opacity: 0, y: 24, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.98 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex h-[610px] max-h-[94vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-[#f7f7f5] text-[#141517] shadow-2xl dark:bg-[#17181c] dark:text-[#f2f2ef] sm:h-[630px]"
+              initial={reduceMotion ? false : { y: "calc(100% + 120px)" }}
+              animate={{ y: 0 }}
+              exit={reduceMotion ? undefined : { y: "calc(100% + 120px)" }}
+              transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
+              className="fixed inset-x-0 bottom-0 z-50 flex h-[86vh] max-h-[800px] flex-col justify-between bg-[#f7f7f5] text-[#141517] shadow-2xl dark:bg-[#17181c] dark:text-[#f2f2ef]"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedIndex(null)}
-                aria-label="Close modal"
-                className="absolute right-4 top-4 z-20 grid h-9 w-9 place-items-center rounded-full border border-black/15 bg-[#f7f7f5]/90 text-[#141517] backdrop-blur-md transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:bg-[#17181c]/90 dark:text-[#f2f2ef] dark:hover:bg-white dark:hover:text-black"
+              {/* Animated SVG Curved Top Arc matching Footer */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 1440 110"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-x-0 -top-[109px] h-[110px] w-full fill-[#f7f7f5] dark:fill-[#17181c]"
               >
-                <LuX aria-hidden="true" className="h-4 w-4" />
-              </button>
+                <motion.path
+                  initial={{ d: "M0,110 Q720,-40 1440,110 L1440,110 L0,110 Z" }}
+                  animate={{ d: "M0,110 Q720,42 1440,110 L1440,110 L0,110 Z" }}
+                  exit={{ d: "M0,110 Q720,-40 1440,110 L1440,110 L0,110 Z" }}
+                  transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+                />
+              </svg>
 
-              {/* Card-switching viewport */}
-              <div className="relative flex-1 overflow-hidden">
-                <AnimatePresence mode="wait" custom={direction}>
-                  <motion.div
-                    key={selected.name}
-                    custom={direction}
-                    variants={reduceMotion ? undefined : CARD_VARIANTS}
-                    initial={reduceMotion ? false : "enter"}
-                    animate="center"
-                    exit={reduceMotion ? undefined : "exit"}
-                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex h-full flex-col"
-                  >
-                    <a
-                      href={selected.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group relative block h-[200px] w-full shrink-0 overflow-hidden bg-black/10 sm:h-[260px]"
-                    >
-                      <Image
-                        src={selected.image}
-                        alt={selected.name}
-                        fill
-                        quality={95}
-                        sizes="(max-width: 768px) 100vw, 672px"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      />
-                    </a>
+              {/* Top Sheet Header */}
+              <div className="mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between border-b border-black/10 px-6 pb-4 pt-2 dark:border-white/10 sm:px-12">
+                <div className="flex items-center gap-3">
+                  <span className="h-2 w-2 rounded-full bg-[#3b66f5]" />
+                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-black/55 dark:text-white/55">
+                    0{(selectedIndex ?? 0) + 1} / 0{PROJECTS.length} · {selected.category}
+                  </span>
+                </div>
 
-                    <div className="flex flex-1 flex-col justify-center p-5 sm:p-7">
-                      <p className="font-mono text-xs text-black/50 dark:text-white/50">
-                        0{(selectedIndex ?? 0) + 1} / 0{PROJECTS.length} · {selected.tools}
-                      </p>
-                      <h3 className="mt-1.5 text-2xl font-medium tracking-tight sm:text-3xl">
-                        {selected.name}
-                      </h3>
-
-                      <p className="mt-3 text-sm leading-relaxed text-black/70 dark:text-white/70 sm:text-[15px]">
-                        {selected.description}
-                      </p>
-
-                      {selected.highlight && (
-                        <p className="mt-3.5 border-l-2 border-[#3b66f5] pl-3.5 text-xs leading-relaxed text-black/65 dark:text-white/65 sm:text-sm">
-                          <span className="font-medium text-black dark:text-white">
-                            Highlight:{" "}
-                          </span>
-                          {selected.highlight}
-                        </p>
-                      )}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Fixed bottom controls */}
-              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-black/10 px-6 py-4 dark:border-white/10 sm:px-8">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => stepProject(-1)}
                     aria-label="Previous project"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-black/15 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black"
+                    className="hidden items-center gap-1.5 rounded-full border border-black/15 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black sm:inline-flex"
                   >
                     <LuArrowLeft aria-hidden="true" className="h-3.5 w-3.5" /> Prev
                   </button>
@@ -376,31 +348,140 @@ export default function Projects() {
                     type="button"
                     onClick={() => stepProject(1)}
                     aria-label="Next project"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-black/15 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black"
+                    className="hidden items-center gap-1.5 rounded-full border border-black/15 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black sm:inline-flex"
                   >
                     Next <LuArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </button>
-                  <span className="hidden pl-2 font-mono text-[10px] text-black/40 dark:text-white/40 sm:inline">
-                    ← → · Esc
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIndex(null)}
+                    aria-label="Close project view"
+                    className="ml-1 grid h-10 w-10 place-items-center rounded-full border border-black/15 transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black"
+                  >
+                    <LuX aria-hidden="true" className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Split Case-Study Body */}
+              <div className="relative flex-1 overflow-y-auto px-6 py-8 sm:px-12 lg:flex lg:items-center lg:overflow-hidden">
+                <div className="mx-auto w-full max-w-7xl">
+                  <AnimatePresence mode="wait" custom={direction}>
+                    <motion.div
+                      key={selected.name}
+                      custom={direction}
+                      variants={reduceMotion ? undefined : CARD_VARIANTS}
+                      initial={reduceMotion ? false : "enter"}
+                      animate="center"
+                      exit={reduceMotion ? undefined : "exit"}
+                      transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                      className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14"
+                    >
+                      {/* Left: Editorial Copy & Stack */}
+                      <div className="lg:col-span-5">
+                        <span className="font-mono text-xs text-[#3b66f5]">
+                          0{(selectedIndex ?? 0) + 1}
+                        </span>
+                        <h3 className="mt-2 text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+                          {selected.name}
+                        </h3>
+
+                        <p className="mt-5 text-sm leading-relaxed text-black/70 dark:text-white/70 sm:text-base">
+                          {selected.description}
+                        </p>
+
+                        {selected.highlight && (
+                          <p className="mt-5 border-l-2 border-[#3b66f5] pl-4 text-xs leading-relaxed text-black/65 dark:text-white/65 sm:text-sm">
+                            <span className="font-medium text-black dark:text-white">
+                              Highlight:{" "}
+                            </span>
+                            {selected.highlight}
+                          </p>
+                        )}
+
+                        <div className="mt-6 flex flex-wrap gap-2">
+                          {selected.tools.split(",").map((tool) => (
+                            <span
+                              key={tool.trim()}
+                              className="rounded-full border border-black/15 px-3 py-1 font-mono text-[11px] text-black/70 dark:border-white/15 dark:text-white/70"
+                            >
+                              {tool.trim()}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Right: Full Screenshot + Overlapping Circular Magnetic CTA */}
+                      <div className="relative pb-8 lg:col-span-7 lg:pb-0">
+                        <a
+                          href={selected.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group relative block aspect-[16/8] w-full overflow-hidden rounded-2xl border border-black/10 bg-black/[0.03] shadow-lg transition-colors hover:border-black/25 dark:border-white/15 dark:bg-black/30 dark:hover:border-white/30"
+                        >
+                          <Image
+                            src={selected.image}
+                            alt={selected.name}
+                            fill
+                            quality={95}
+                            sizes="(max-width: 1024px) 100vw, 58vw"
+                            className="object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                          />
+                        </a>
+
+                        {/* Oversized circular magnetic CTA matching Footer */}
+                        <div className="absolute -bottom-4 right-4 z-10 sm:-bottom-8 sm:right-8">
+                          <MagneticButton strength={0.35}>
+                            <a
+                              href={selected.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group relative grid h-24 w-24 place-items-center overflow-hidden rounded-full bg-[#3b66f5] text-xs font-medium text-white shadow-2xl transition-colors duration-300 hover:text-[#141517] sm:h-32 sm:w-32 sm:text-sm"
+                            >
+                              <CircleFill className="bg-white" />
+                              <span className="relative z-10 flex items-center gap-1.5">
+                                Visit <LuArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                              </span>
+                            </a>
+                          </MagneticButton>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              {/* Mobile Prev/Next + Keyboard Hint Footer */}
+              <div className="mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between border-t border-black/10 px-6 py-4 dark:border-white/10 sm:px-12">
+                <span className="font-mono text-[11px] text-black/45 dark:text-white/45">
+                  {selected.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                </span>
+
+                <div className="flex items-center gap-2 sm:hidden">
+                  <button
+                    type="button"
+                    onClick={() => stepProject(-1)}
+                    aria-label="Previous project"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium dark:border-white/20"
+                  >
+                    <LuArrowLeft aria-hidden="true" className="h-3.5 w-3.5" /> Prev
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepProject(1)}
+                    aria-label="Next project"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium dark:border-white/20"
+                  >
+                    Next <LuArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </button>
                 </div>
 
-                <MagneticButton strength={0.2}>
-                  <a
-                    href={selected.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#141517] px-6 py-3 text-sm font-medium text-[#f7f7f5] transition-colors duration-300 hover:text-white dark:bg-[#f2f2ef] dark:text-[#111215] dark:hover:text-white"
-                  >
-                    <CircleFill className="bg-[#3b66f5]" />
-                    <span className="relative z-10 flex items-center gap-2">
-                      Visit Live Site <LuArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                    </span>
-                  </a>
-                </MagneticButton>
+                <span className="hidden font-mono text-[10px] text-black/40 dark:text-white/40 sm:inline">
+                  ← → to switch · Esc to close
+                </span>
               </div>
-            </motion.div>
-          </motion.div>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
     </section>
