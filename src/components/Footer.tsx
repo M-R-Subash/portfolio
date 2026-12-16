@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
+import { clientConfig } from "@/lib/config";
 import { LuArrowUpRight } from "react-icons/lu";
 
 const EMAIL = "subashmr1301@gmail.com";
@@ -130,15 +131,27 @@ export default function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col justify-between gap-6 border-t border-white/10 pt-6 text-xs text-white/50 dark:border-black/10 dark:text-black/50 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-8">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
             <div>
               <p className="uppercase tracking-widest text-white/35 dark:text-black/40">
                 Availability
               </p>
               <p className="mt-1 inline-flex items-center gap-2 text-white/80 dark:text-black/80">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 dark:bg-emerald-600" />
-                Open to work
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    clientConfig.openToWork
+                      ? "bg-emerald-400 dark:bg-emerald-600"
+                      : "bg-amber-400 dark:bg-amber-600"
+                  }`}
+                />
+                {clientConfig.availabilityText}
               </p>
+            </div>
+            <div>
+              <p className="uppercase tracking-widest text-white/35 dark:text-black/40">
+                Last Updated
+              </p>
+              <p className="mt-1 text-white/80 dark:text-black/80">{clientConfig.lastUpdated}</p>
             </div>
             <div>
               <p className="uppercase tracking-widest text-white/35 dark:text-black/40">Version</p>

@@ -20,6 +20,7 @@ import {
   SiShopify,
 } from "react-icons/si";
 import { TbBulb, TbUsers, TbBrain, TbEyeCheck, TbHeartHandshake } from "react-icons/tb";
+import { clientConfig } from "@/lib/config";
 
 export type Project = {
   name: string;
@@ -112,10 +113,10 @@ export const experienceData: TimelineEntry[] = [
   {
     id: 0,
     icon: <FaBriefcase className="text-xl sm:text-3xl" />,
-    institution: "YS Innovation, Coimbatore",
-    degree: "Full Stack Intern",
-    year: "2026 Jan - Present",
-    grade: "Active",
+    institution: clientConfig.currentCompany,
+    degree: clientConfig.currentRole,
+    year: clientConfig.workExperience,
+    grade: clientConfig.isWorking ? "Active" : "Completed",
     projects: [
       "Developing responsive, modern full-stack web applications",
       "Building e-commerce and CMS portals with WordPress, WooCommerce, & Shopify",

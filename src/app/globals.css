@@ -66,6 +66,17 @@ html.lenis body {
   display: none !important;
 }
 
+/* Smooth horizontal layout push when the curved menu drawer opens/closes */
+main,
+footer {
+  transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html.menu-open main,
+html.menu-open footer {
+  transform: translate3d(-120px, 0, 0);
+}
+
 /* Circular theme reveal using the View Transitions API */
 html.theme-switching *,
 html.theme-switching *::before,

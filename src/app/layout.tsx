@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
+import { clientConfig } from "@/lib/config";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -17,8 +18,11 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const DESCRIPTION =
-  "Portfolio of Subash M R, a Full Stack Intern at YS Innovation in Coimbatore. Frontend developer working with React, TypeScript, WordPress, WooCommerce and Shopify.";
+const DESCRIPTION = `Portfolio of Subash M R, ${
+  clientConfig.isWorking ? "currently" : "previously"
+} a ${clientConfig.currentRole} at ${
+  clientConfig.currentCompany
+}. Frontend developer working with React, TypeScript, WordPress, WooCommerce and Shopify.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

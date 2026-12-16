@@ -70,12 +70,17 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", menuOpen);
     if (!menuOpen) return;
+
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.classList.remove("menu-open");
+      window.removeEventListener("keydown", onKey);
+    };
   }, [menuOpen]);
 
   const applyTheme = (next: boolean) => {

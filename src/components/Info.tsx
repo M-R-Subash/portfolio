@@ -15,6 +15,7 @@ import {
 } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
+import { clientConfig } from "@/lib/config";
 import { LuArrowDown, LuArrowUpRight } from "react-icons/lu";
 
 export default function Info() {
@@ -101,10 +102,16 @@ export default function Info() {
             </span>
             <span className="inline-flex items-center gap-2 text-black/70 dark:text-white/70">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                {clientConfig.openToWork && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                )}
+                <span
+                  className={`relative inline-flex h-2 w-2 rounded-full ${
+                    clientConfig.openToWork ? "bg-emerald-500" : "bg-amber-500"
+                  }`}
+                />
               </span>
-              Open to work
+              {clientConfig.availabilityText}
             </span>
           </motion.div>
 
@@ -123,8 +130,11 @@ export default function Info() {
             transition={{ duration: 0.65, delay: 0.22 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-black/65 dark:text-white/65 sm:text-lg"
           >
-            Currently a Full Stack Intern at YS Innovation, building responsive interfaces with
-            React, TypeScript, Next.js, WordPress, and Shopify.
+            {clientConfig.isWorking ? "Currently" : "Previously"} a{" "}
+            <span className="text-black/85 dark:text-white/85">{clientConfig.currentRole}</span> at{" "}
+            <span className="text-black/85 dark:text-white/85">{clientConfig.currentCompany}</span>
+            , building responsive interfaces with React, TypeScript, Next.js, WordPress, and
+            Shopify.
           </motion.p>
 
           <motion.div

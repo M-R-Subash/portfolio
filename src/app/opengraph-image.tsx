@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { clientConfig } from "@/lib/config";
 
 export const alt = "Subash M R — Full Stack & Frontend Developer";
 export const size = { width: 1200, height: 630 };
@@ -74,8 +75,12 @@ export default function Image() {
             paddingTop: 24,
           }}
         >
-          <span>Full Stack Intern at YS Innovation</span>
-          <span>Selected Work & Portfolio</span>
+          <span>
+            {clientConfig.isWorking
+              ? `${clientConfig.currentRole} at ${clientConfig.currentCompany}`
+              : clientConfig.availabilityText}
+          </span>
+          <span>Updated {clientConfig.lastUpdated}</span>
         </div>
       </div>
     ),
