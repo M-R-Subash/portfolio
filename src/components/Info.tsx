@@ -5,6 +5,7 @@ import { useRef } from "react";
 import {
   motion,
   useAnimationFrame,
+  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -18,6 +19,7 @@ import { LuArrowDown, LuArrowUpRight } from "react-icons/lu";
 
 export default function Info() {
   const heroRef = useRef<HTMLElement>(null);
+  const heroInView = useInView(heroRef);
   const reduceMotion = useReducedMotion();
 
   const { scrollY, scrollYProgress } = useScroll({
@@ -35,7 +37,7 @@ export default function Info() {
   const direction = useRef(-1);
 
   useAnimationFrame((_, delta) => {
-    if (reduceMotion) return;
+    if (reduceMotion || !heroInView) return;
     const vf = velocityFactor.get();
     if (vf < 0) direction.current = 1;
     else if (vf > 0) direction.current = -1;

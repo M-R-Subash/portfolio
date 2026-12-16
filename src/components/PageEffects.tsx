@@ -56,7 +56,15 @@ export default function PageEffects() {
     const resizeObserver = new ResizeObserver(() => lenis.resize());
     resizeObserver.observe(document.body);
 
+    const onScrollLock = (e: Event) => {
+      const locked = (e as CustomEvent<boolean>).detail;
+      if (locked) lenis.stop();
+      else lenis.start();
+    };
+    window.addEventListener("portfolio:scroll-lock", onScrollLock);
+
     return () => {
+      window.removeEventListener("portfolio:scroll-lock", onScrollLock);
       resizeObserver.disconnect();
       cancelAnimationFrame(rafId);
       lenis.destroy();

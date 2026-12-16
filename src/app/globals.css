@@ -5,6 +5,11 @@
 @theme {
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-surface-light: #f7f7f5;
+  --color-surface-dark: #111215;
+  --color-surface-elevated: #17181c;
+  --color-ink-light: #141517;
+  --color-ink-dark: #f2f2ef;
 }
 
 @layer base {
@@ -15,6 +20,11 @@
   body {
     font-family: var(--font-sans);
     @apply bg-[#f7f7f5] text-[#141517] dark:bg-[#111215] dark:text-[#f2f2ef] antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3b66f5;
+    outline-offset: 3px;
   }
 
   ::selection {
@@ -84,4 +94,15 @@ html.theme-switching *::after {
 
 ::view-transition-new(root) {
   z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

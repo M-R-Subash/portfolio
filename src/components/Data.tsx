@@ -47,6 +47,7 @@ export type TechnicalSkill = {
   name: string;
   icon: ReactNode;
   level: number;
+  proof: string;
   color: string;
   bg: string;
   text: string;
@@ -179,6 +180,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "HTML5",
     icon: <FaHtml5 className="text-5xl text-orange-500" />,
     level: 90,
+    proof: "Semantic markup across all production sites",
     color: "from-orange-500 to-orange-600",
     bg: "bg-orange-100",
     text: "text-orange-600",
@@ -187,6 +189,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "CSS3",
     icon: <FaCss3Alt className="text-5xl text-blue-500" />,
     level: 85,
+    proof: "Custom layouts & animations on YS Academy",
     color: "from-blue-500 to-blue-600",
     bg: "bg-blue-100",
     text: "text-blue-600",
@@ -195,6 +198,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "JavaScript",
     icon: <SiJavascript className="text-5xl text-yellow-500" />,
     level: 80,
+    proof: "Lenis scroll & interactive UI flows",
     color: "from-yellow-500 to-yellow-600",
     bg: "bg-yellow-100",
     text: "text-yellow-600",
@@ -203,6 +207,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "TypeScript",
     icon: <SiTypescript className="text-5xl text-blue-600" />,
     level: 70,
+    proof: "Type-safe Next.js & React apps at YS Innovation",
     color: "from-blue-600 to-blue-700",
     bg: "bg-blue-50",
     text: "text-blue-600",
@@ -211,6 +216,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "React",
     icon: <FaReact className="text-5xl text-cyan-500" />,
     level: 65,
+    proof: "Component architecture & interactive web apps",
     color: "from-cyan-500 to-cyan-600",
     bg: "bg-cyan-100",
     text: "text-cyan-600",
@@ -219,6 +225,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "Tailwind",
     icon: <SiTailwindcss className="text-5xl text-blue-400" />,
     level: 85,
+    proof: "Responsive UI systems & dark/light theming",
     color: "from-blue-400 to-blue-500",
     bg: "bg-blue-50",
     text: "text-blue-500",
@@ -227,6 +234,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "WordPress",
     icon: <FaWordpress className="text-5xl text-blue-700" />,
     level: 80,
+    proof: "YS LeadGen, YS Desk, Chendur Digitals & YS Academy",
     color: "from-blue-700 to-blue-800",
     bg: "bg-blue-100",
     text: "text-blue-700",
@@ -235,6 +243,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "Elementor",
     icon: <SiElementor className="text-5xl text-red-500" />,
     level: 85,
+    proof: "Production landing pages & custom post templates",
     color: "from-red-500 to-red-600",
     bg: "bg-red-50",
     text: "text-red-600",
@@ -243,6 +252,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "WooCommerce",
     icon: <SiWoocommerce className="text-5xl text-purple-600" />,
     level: 75,
+    proof: "E-commerce storefronts & checkout workflows",
     color: "from-purple-600 to-purple-700",
     bg: "bg-purple-50",
     text: "text-purple-600",
@@ -251,6 +261,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "Shopify",
     icon: <SiShopify className="text-5xl text-green-600" />,
     level: 70,
+    proof: "Vinmagal storefront, Liquid templates & catalog",
     color: "from-green-600 to-green-700",
     bg: "bg-green-50",
     text: "text-green-600",
@@ -259,6 +270,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "Bootstrap",
     icon: <SiBootstrap className="text-5xl text-purple-500" />,
     level: 80,
+    proof: "Rapid responsive grids & client UI prototypes",
     color: "from-purple-500 to-purple-600",
     bg: "bg-purple-100",
     text: "text-purple-600",
@@ -267,6 +279,7 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "GitHub",
     icon: <FaGithub className="text-5xl text-gray-800" />,
     level: 85,
+    proof: "Branch workflows, code reviews & production deploys",
     color: "from-gray-800 to-gray-900",
     bg: "bg-gray-100",
     text: "text-gray-800",

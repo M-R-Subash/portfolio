@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -14,6 +14,7 @@ import {
 import { PROJECTS } from "./Data";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
+import { useDialogTrap } from "./home/useDialogTrap";
 import { LuArrowLeft, LuArrowRight, LuArrowUpRight, LuX } from "react-icons/lu";
 
 const CARD_VARIANTS = {
@@ -39,8 +40,10 @@ export default function Projects() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const reduceMotion = useReducedMotion();
+  const modalRef = useRef<HTMLDivElement>(null);
 
   const selected = selectedIndex !== null ? PROJECTS[selectedIndex] : null;
+  useDialogTrap(selected !== null, modalRef);
 
   const stepProject = useCallback((delta: 1 | -1) => {
     setDirection(delta);
@@ -119,9 +122,9 @@ export default function Projects() {
                   <span className="font-mono text-xs text-black/40 dark:text-white/40">
                     0{index + 1}
                   </span>
-                  <h2 className="text-3xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+                  <span className="text-3xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
                     {project.name}
-                  </h2>
+                  </span>
                 </div>
 
                 {/* Compact preview image on mobile where hover doesn't exist */}
@@ -161,7 +164,7 @@ export default function Projects() {
             opacity: hoveredIndex !== null ? 1 : 0,
           }}
           transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-black/10 bg-[#f7f7f5]/95 p-2.5 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.45)] backdrop-blur-xl dark:border-white/15 dark:bg-[#18191e]/95"
+          className="w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-black/10 bg-[#f7f7f5]/95 p-2.5 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.45)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/95"
         >
           <div className="flex items-center gap-2 px-1.5 pb-2">
             <span className="h-2 w-2 rounded-full bg-[#3b66f5]" />
@@ -183,7 +186,7 @@ export default function Projects() {
                     src={project.image}
                     alt={project.name}
                     fill
-                    quality={95}
+                    quality={80}
                     sizes="800px"
                     className="object-cover"
                   />
@@ -206,6 +209,7 @@ export default function Projects() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm sm:p-6"
           >
             <motion.div
+              ref={modalRef}
               role="dialog"
               aria-modal="true"
               aria-label={selected.name}
@@ -298,6 +302,9 @@ export default function Projects() {
                   >
                     Next <LuArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </button>
+                  <span className="hidden pl-2 font-mono text-[10px] text-black/40 dark:text-white/40 sm:inline">
+                    ← → · Esc
+                  </span>
                 </div>
 
                 <MagneticButton strength={0.2}>

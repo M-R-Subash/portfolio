@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { AnimatePresence, motion, useScroll } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
+import { useDialogTrap } from "./home/useDialogTrap";
 import { LuArrowUpRight, LuMoon, LuSun } from "react-icons/lu";
 
 const SECTIONS = [
@@ -35,6 +36,10 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const drawerRef = useRef<HTMLElement>(null);
+
+  useDialogTrap(menuOpen, drawerRef);
 
   const { scrollYProgress } = useScroll();
 
@@ -214,7 +219,7 @@ export default function Navbar() {
           >
             {/* Rolling current section + theme pill */}
             {!menuOpen && (
-              <div className="flex items-center gap-2 rounded-full border border-black/10 bg-[#f7f7f5]/85 py-1.5 pl-4 pr-1.5 shadow-[0_12px_35px_-10px_rgba(0,0,0,0.2)] backdrop-blur-xl dark:border-white/15 dark:bg-[#18191e]/85 dark:shadow-[0_12px_35px_-10px_rgba(0,0,0,0.65)]">
+              <div className="flex items-center gap-2 rounded-full border border-black/10 bg-[#f7f7f5]/85 py-1.5 pl-4 pr-1.5 shadow-[0_12px_35px_-10px_rgba(0,0,0,0.2)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/85 dark:shadow-[0_12px_35px_-10px_rgba(0,0,0,0.65)]">
                 <div className="relative flex h-5 w-24 items-center overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.span
@@ -321,6 +326,9 @@ export default function Navbar() {
             />
 
             <motion.aside
+              ref={drawerRef}
+              role="dialog"
+              aria-modal="true"
               aria-label="Navigation menu"
               initial={{ x: "calc(100% + 100px)" }}
               animate={{ x: 0 }}
@@ -383,11 +391,28 @@ export default function Navbar() {
                 </ul>
               </div>
 
-              <div className="border-t border-white/15 pt-6 dark:border-black/15">
-                <p className="text-[11px] uppercase tracking-[0.22em] text-white/45 dark:text-black/45">
-                  Links
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-6 text-sm">
+              <div className="space-y-4 border-t border-white/15 pt-6 dark:border-black/15">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[11px] uppercase tracking-[0.22em] text-white/45 dark:text-black/45">
+                    Contact &amp; Links
+                  </p>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText("subashmr1301@gmail.com");
+                        setCopiedEmail(true);
+                        window.setTimeout(() => setCopiedEmail(false), 1800);
+                      } catch {
+                        // Ignore clipboard errors
+                      }
+                    }}
+                    className="font-mono text-[11px] text-white/75 underline decoration-white/30 underline-offset-4 transition-opacity hover:opacity-70 dark:text-black/75 dark:decoration-black/30"
+                  >
+                    {copiedEmail ? "Copied!" : "subashmr1301@gmail.com"}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-6 text-sm">
                   <a
                     href="/Fresher - Frontend Developer - Subash M R.pdf"
                     target="_blank"

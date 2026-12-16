@@ -70,6 +70,36 @@ export default function Skills() {
               );
             })}
           </div>
+
+          <div className="mt-6 min-h-[2.75rem]">
+            <AnimatePresence mode="wait">
+              {tab === "tech" && hoveredSkill && skillByName.get(hoveredSkill) ? (
+                <motion.p
+                  key={hoveredSkill}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.2 }}
+                  className="border-l-2 border-[#3b66f5] pl-3 text-xs leading-relaxed text-black/65 dark:text-white/65"
+                >
+                  <span className="font-medium text-black dark:text-white">{hoveredSkill}: </span>
+                  {skillByName.get(hoveredSkill)?.proof}
+                </motion.p>
+              ) : (
+                <motion.p
+                  key="hint"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="text-xs text-black/40 dark:text-white/40"
+                >
+                  {tab === "tech"
+                    ? "Hover any skill to see where it shipped."
+                    : "Core team & delivery habits."}
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
 
         <div className="lg:col-span-8">
@@ -105,11 +135,14 @@ export default function Skills() {
                         const isDimmed = hoveredSkill !== null && !isHovered;
 
                         return (
-                          <div
+                          <button
                             key={skill.name}
+                            type="button"
                             onMouseEnter={() => setHoveredSkill(skill.name)}
                             onMouseLeave={() => setHoveredSkill(null)}
-                            className={`group relative flex cursor-default items-center gap-2.5 pb-1.5 transition-opacity duration-300 ${
+                            onFocus={() => setHoveredSkill(skill.name)}
+                            onBlur={() => setHoveredSkill(null)}
+                            className={`group relative flex items-center gap-2.5 pb-1.5 text-left transition-opacity duration-300 ${
                               isDimmed ? "opacity-35" : "opacity-100"
                             }`}
                           >
@@ -130,13 +163,13 @@ export default function Skills() {
                             </span>
 
                             {/* Animated proficiency underline on hover */}
-                            <span className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-black/15 transition-transform duration-300 group-hover:scale-x-100 dark:bg-white/15">
+                            <span className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-black/15 transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100 dark:bg-white/15">
                               <span
                                 className="block h-full bg-[#3b66f5]"
                                 style={{ width: `${skill.level}%` }}
                               />
                             </span>
-                          </div>
+                          </button>
                         );
                       })}
                     </div>

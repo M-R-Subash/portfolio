@@ -6,14 +6,14 @@ import "./globals.css";
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -56,7 +56,37 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <a
+          href="#projects"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#141517] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:text-white dark:focus:bg-[#f2f2ef] dark:focus:text-[#111215]"
+        >
+          Skip to content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Subash M R",
+              jobTitle: "Full Stack & Frontend Developer",
+              url: SITE_URL,
+              email: "mailto:subashmr1301@gmail.com",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Coimbatore",
+                addressCountry: "IN",
+              },
+              sameAs: [
+                "https://github.com/M-R-Subash",
+                "https://www.linkedin.com/in/subash-m-r/",
+              ],
+            }),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
