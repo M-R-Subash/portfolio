@@ -154,8 +154,10 @@ export default function Footer() {
               <p className="mt-1 text-white/80 dark:text-black/80">{clientConfig.lastUpdated}</p>
             </div>
             <div>
-              <p className="uppercase tracking-widest text-white/35 dark:text-black/40">Version</p>
-              <p className="mt-1 text-white/80 dark:text-black/80">2026 © Edition</p>
+              <p className="uppercase tracking-widest text-white/35 dark:text-black/40">
+                Location
+              </p>
+              <p className="mt-1 text-white/80 dark:text-black/80">Coimbatore, IN</p>
             </div>
             {localTime && (
               <div>

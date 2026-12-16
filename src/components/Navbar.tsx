@@ -7,7 +7,7 @@ import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
 import { useDialogTrap } from "./home/useDialogTrap";
 import { clientConfig } from "@/lib/config";
-import { LuArrowUpRight, LuMoon, LuSun } from "react-icons/lu";
+import { LuArrowUpRight, LuCopyright, LuMoon, LuSun } from "react-icons/lu";
 
 const SECTIONS = [
   { num: "01", label: "Home", href: "#", id: "about" },
@@ -166,21 +166,19 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <MagneticButton strength={0.2}>
-            <a href="#" className="group flex items-center gap-1.5 text-sm font-medium tracking-tight">
-              <span className="inline-block transition-transform duration-500 ease-out group-hover:rotate-[360deg]">
-                ©
+          <a href="#" className="group flex items-center gap-1.5 text-sm font-medium tracking-tight">
+            <span className="inline-flex h-4 w-4 shrink-0 origin-center items-center justify-center transition-transform duration-500 ease-out group-hover:rotate-[360deg]">
+              <LuCopyright aria-hidden="true" className="h-3.5 w-3.5" />
+            </span>
+            <span className="relative flex h-5 overflow-hidden">
+              <span className="flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
+                Code by Subash
               </span>
-              <span className="relative flex h-5 overflow-hidden">
-                <span className="flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
-                  Code by Subash
-                </span>
-                <span className="absolute left-0 top-full flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
-                  Subash M R
-                </span>
+              <span className="absolute left-0 top-full flex items-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
+                Subash M R
               </span>
-            </a>
-          </MagneticButton>
+            </span>
+          </a>
 
           <div className="flex items-center gap-6 sm:gap-9">
             <nav aria-label="Primary" className="flex items-center gap-6 sm:gap-9">
