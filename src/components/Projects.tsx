@@ -3,8 +3,10 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  animate,
   AnimatePresence,
   motion,
+  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -16,6 +18,9 @@ import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
 import { useDialogTrap } from "./home/useDialogTrap";
 import { LuArrowLeft, LuArrowRight, LuArrowUpRight, LuX } from "react-icons/lu";
+
+const HOVER_EXPAND_DELAY_MS = 1500;
+const MOUSE_IDLE_DELAY_MS = 500;
 
 const CARD_VARIANTS = {
   enter: (dir: number) => ({
@@ -43,6 +48,9 @@ export default function Projects() {
   const reduceMotion = useReducedMotion();
   const modalRef = useRef<HTMLElement>(null);
   const hoverTimerRef = useRef<number | null>(null);
+  const idleTimerRef = useRef<number | null>(null);
+  const lastMouseRef = useRef<{ x: number; y: number } | null>(null);
+  const borderAnimRef = useRef<ReturnType<typeof animate> | null>(null);
 
   const selected = selectedIndex !== null ? PROJECTS[selectedIndex] : null;
   useDialogTrap(selected !== null, modalRef);
@@ -63,10 +71,53 @@ export default function Projects() {
   const rawTilt = useTransform(velocityX, [-1800, 0, 1800], [-4.5, 0, 4.5]);
   const smoothTilt = useSpring(rawTilt, { stiffness: 220, damping: 24 });
 
+  const borderProgress = useMotionValue(0);
+  const rightAngle = useTransform(borderProgress, (v) => `${v * 180}deg`);
+  const leftAngle = useTransform(borderProgress, (v) => `${360 - v * 180}deg`);
+  const borderGradient = useMotionTemplate`conic-gradient(from 0deg, #3b66f5 0deg, #3b66f5 ${rightAngle}, transparent ${rightAngle}, transparent ${leftAngle}, #3b66f5 ${leftAngle}, #3b66f5 360deg)`;
+
   const handleSectionMove = (e: React.MouseEvent<HTMLElement>) => {
     cursorX.set(e.clientX);
     cursorY.set(e.clientY);
   };
+
+  const resetHoverProgress = useCallback(() => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    borderAnimRef.current?.stop();
+    borderAnimRef.current = null;
+    borderProgress.set(0);
+  }, [borderProgress]);
+
+  const clearAllHoverTimers = useCallback(() => {
+    if (idleTimerRef.current !== null) {
+      window.clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = null;
+    }
+    resetHoverProgress();
+  }, [resetHoverProgress]);
+
+  const scheduleIdleLoader = useCallback(
+    (index: number) => {
+      clearAllHoverTimers();
+      idleTimerRef.current = window.setTimeout(() => {
+        if (reduceMotion) {
+          borderProgress.set(1);
+        } else {
+          borderAnimRef.current = animate(borderProgress, 1, {
+            duration: HOVER_EXPAND_DELAY_MS / 1000,
+            ease: "linear",
+          });
+        }
+        hoverTimerRef.current = window.setTimeout(() => {
+          setExpandedIndex(index);
+        }, HOVER_EXPAND_DELAY_MS);
+      }, MOUSE_IDLE_DELAY_MS);
+    },
+    [borderProgress, clearAllHoverTimers, reduceMotion],
+  );
 
   const handleRowEnter = (index: number, e: React.MouseEvent<HTMLButtonElement>) => {
     if (hoveredIndex === null) {
@@ -75,32 +126,32 @@ export default function Projects() {
       smoothX.jump(e.clientX);
       smoothY.jump(e.clientY);
     }
+    lastMouseRef.current = { x: e.clientX, y: e.clientY };
     setHoveredIndex(index);
+    setExpandedIndex(null);
+    scheduleIdleLoader(index);
+  };
 
-    if (hoverTimerRef.current !== null) {
-      window.clearTimeout(hoverTimerRef.current);
-    }
-    hoverTimerRef.current = window.setTimeout(() => {
-      setExpandedIndex(index);
-    }, 2000);
+  const handleRowMove = (index: number, e: React.MouseEvent<HTMLButtonElement>) => {
+    if (expandedIndex === index) return;
+    const prev = lastMouseRef.current;
+    if (prev && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 2) return;
+    lastMouseRef.current = { x: e.clientX, y: e.clientY };
+    scheduleIdleLoader(index);
   };
 
   const handleRowLeave = () => {
-    if (hoverTimerRef.current !== null) {
-      window.clearTimeout(hoverTimerRef.current);
-      hoverTimerRef.current = null;
-    }
+    clearAllHoverTimers();
+    lastMouseRef.current = null;
     setHoveredIndex(null);
     setExpandedIndex(null);
   };
 
   useEffect(() => {
     return () => {
-      if (hoverTimerRef.current !== null) {
-        window.clearTimeout(hoverTimerRef.current);
-      }
+      clearAllHoverTimers();
     };
-  }, []);
+  }, [clearAllHoverTimers]);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -150,14 +201,12 @@ export default function Projects() {
                 key={project.name}
                 type="button"
                 onClick={() => {
-                  if (hoverTimerRef.current !== null) {
-                    window.clearTimeout(hoverTimerRef.current);
-                    hoverTimerRef.current = null;
-                  }
+                  clearAllHoverTimers();
                   setExpandedIndex(null);
                   setSelectedIndex(index);
                 }}
                 onMouseEnter={(e) => handleRowEnter(index, e)}
+                onMouseMove={(e) => handleRowMove(index, e)}
                 onMouseLeave={handleRowLeave}
                 className={`group flex w-full flex-col justify-between gap-4 border-b border-black/15 py-9 text-left transition-opacity duration-300 dark:border-white/15 sm:flex-row sm:items-center sm:py-12 ${
                   isDimmed ? "opacity-35" : "opacity-100"
@@ -196,7 +245,7 @@ export default function Projects() {
         </div>
       </motion.div>
 
-      {/* Floating cursor-following studio preview on desktop (expands smoothly after 2s hover) */}
+      {/* Floating cursor-following studio preview on desktop (expands smoothly after 1.5s idle hover) */}
       <motion.div
         aria-hidden="true"
         style={{ x: smoothX, y: smoothY, rotate: reduceMotion ? 0 : smoothTilt }}
@@ -210,8 +259,20 @@ export default function Projects() {
             opacity: hoveredIndex !== null ? 1 : 0,
           }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="-translate-x-1/2 -translate-y-1/2 rounded-2xl border border-black/10 bg-[#f7f7f5]/95 p-2.5 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.45)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/95"
+          className="relative -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-black/10 bg-[#f7f7f5]/95 p-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/95 dark:shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)]"
         >
+          {/* Sweeping perimeter border progress while holding hover */}
+          <motion.div
+            aria-hidden="true"
+            style={{
+              background: borderGradient,
+              WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+              WebkitMaskComposite: "xor",
+              mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+              maskComposite: "exclude",
+            }}
+            className="pointer-events-none absolute -inset-[1px] z-20 rounded-2xl p-[2px]"
+          />
           <div className="flex items-center justify-between gap-2 px-1.5 pb-2">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#3b66f5]" />
@@ -219,10 +280,16 @@ export default function Projects() {
                 0{(hoveredIndex ?? 0) + 1} · {PROJECTS[hoveredIndex ?? 0]?.name}
               </span>
             </div>
-            {expandedIndex !== null && expandedIndex === hoveredIndex && (
+            {expandedIndex !== null && expandedIndex === hoveredIndex ? (
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#3b66f5]">
                 {PROJECTS[hoveredIndex ?? 0]?.category}
               </span>
+            ) : (
+              hoveredIndex !== null && (
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-black/45 dark:text-white/45">
+                  Hold for summary
+                </span>
+              )
             )}
           </div>
 
