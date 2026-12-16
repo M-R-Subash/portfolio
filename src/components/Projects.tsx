@@ -283,7 +283,7 @@ export default function Projects() {
                   <span className="font-mono text-xs text-black/40 dark:text-white/40">
                     0{index + 1}
                   </span>
-                  <span className="text-3xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+                  <span className="text-2xl font-medium tracking-tight sm:text-4xl lg:text-[52px]">
                     {project.name}
                   </span>
                 </div>
@@ -543,7 +543,7 @@ export default function Projects() {
                         <span className="font-mono text-xs text-[#3b66f5]">
                           0{(selectedIndex ?? 0) + 1}
                         </span>
-                        <h3 className="mt-2 text-4xl font-medium tracking-tight sm:text-5xl lg:text-6xl">
+                        <h3 className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl lg:text-[44px]">
                           {selected.name}
                         </h3>
 
