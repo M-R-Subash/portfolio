@@ -37,10 +37,12 @@ const CARD_VARIANTS = {
 
 export default function Projects() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
   const reduceMotion = useReducedMotion();
   const modalRef = useRef<HTMLDivElement>(null);
+  const hoverTimerRef = useRef<number | null>(null);
 
   const selected = selectedIndex !== null ? PROJECTS[selectedIndex] : null;
   useDialogTrap(selected !== null, modalRef);
@@ -78,7 +80,31 @@ export default function Projects() {
       smoothY.jump(e.clientY);
     }
     setHoveredIndex(index);
+
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+    }
+    hoverTimerRef.current = window.setTimeout(() => {
+      setExpandedIndex(index);
+    }, 2000);
   };
+
+  const handleRowLeave = () => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    setHoveredIndex(null);
+    setExpandedIndex(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current !== null) {
+        window.clearTimeout(hoverTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -111,9 +137,16 @@ export default function Projects() {
               <button
                 key={project.name}
                 type="button"
-                onClick={() => setSelectedIndex(index)}
+                onClick={() => {
+                  if (hoverTimerRef.current !== null) {
+                    window.clearTimeout(hoverTimerRef.current);
+                    hoverTimerRef.current = null;
+                  }
+                  setExpandedIndex(null);
+                  setSelectedIndex(index);
+                }}
                 onMouseEnter={(e) => handleRowEnter(index, e)}
-                onMouseLeave={() => setHoveredIndex(null)}
+                onMouseLeave={handleRowLeave}
                 className={`group flex w-full flex-col justify-between gap-4 border-b border-black/15 py-9 text-left transition-opacity duration-300 dark:border-white/15 sm:flex-row sm:items-center sm:py-12 ${
                   isDimmed ? "opacity-35" : "opacity-100"
                 }`}
@@ -151,7 +184,7 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Floating cursor-following studio preview on desktop */}
+      {/* Floating cursor-following studio preview on desktop (expands smoothly after 2s hover) */}
       <motion.div
         aria-hidden="true"
         style={{ x: smoothX, y: smoothY, rotate: reduceMotion ? 0 : smoothTilt }}
@@ -160,17 +193,25 @@ export default function Projects() {
         <motion.div
           initial={false}
           animate={{
+            width: expandedIndex !== null && expandedIndex === hoveredIndex ? 540 : 440,
             scale: hoveredIndex !== null ? 1 : 0.85,
             opacity: hoveredIndex !== null ? 1 : 0,
           }}
-          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-black/10 bg-[#f7f7f5]/95 p-2.5 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.45)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/95"
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="-translate-x-1/2 -translate-y-1/2 rounded-2xl border border-black/10 bg-[#f7f7f5]/95 p-2.5 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.45)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/95"
         >
-          <div className="flex items-center gap-2 px-1.5 pb-2">
-            <span className="h-2 w-2 rounded-full bg-[#3b66f5]" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/60 dark:text-white/60">
-              0{(hoveredIndex ?? 0) + 1} · {PROJECTS[hoveredIndex ?? 0]?.name}
-            </span>
+          <div className="flex items-center justify-between gap-2 px-1.5 pb-2">
+            <div className="flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-[#3b66f5]" />
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-black/60 dark:text-white/60">
+                0{(hoveredIndex ?? 0) + 1} · {PROJECTS[hoveredIndex ?? 0]?.name}
+              </span>
+            </div>
+            {expandedIndex !== null && expandedIndex === hoveredIndex && (
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#3b66f5]">
+                {PROJECTS[hoveredIndex ?? 0]?.category}
+              </span>
+            )}
           </div>
 
           <div className="relative aspect-[16/8] w-full overflow-hidden rounded-xl bg-zinc-900">
@@ -194,6 +235,43 @@ export default function Projects() {
               ))}
             </div>
           </div>
+
+          <AnimatePresence initial={false}>
+            {expandedIndex !== null &&
+              expandedIndex === hoveredIndex &&
+              PROJECTS[expandedIndex] && (
+                <motion.div
+                  initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  {/* Fixed inner width prevents text from re-wrapping and snapping height while the card widens */}
+                  <div className="w-[518px] space-y-3 px-2 pb-1.5 pt-3">
+                    <p className="text-xs leading-relaxed text-black/75 dark:text-white/75">
+                      {PROJECTS[expandedIndex].description}
+                    </p>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 pt-2.5 dark:border-white/10">
+                      <div className="flex flex-wrap gap-1.5">
+                        {PROJECTS[expandedIndex].tools.split(",").map((tool) => (
+                          <span
+                            key={tool.trim()}
+                            className="rounded-full border border-black/10 px-2 py-0.5 font-mono text-[10px] text-black/65 dark:border-white/15 dark:text-white/65"
+                          >
+                            {tool.trim()}
+                          </span>
+                        ))}
+                      </div>
+                      <span className="font-mono text-[10px] text-black/45 dark:text-white/45">
+                        Click for full view
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+          </AnimatePresence>
         </motion.div>
       </motion.div>
 

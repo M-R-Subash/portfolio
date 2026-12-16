@@ -23,6 +23,7 @@ import { TbBulb, TbUsers, TbBrain, TbEyeCheck, TbHeartHandshake } from "react-ic
 
 export type Project = {
   name: string;
+  category: string;
   link: string;
   image: string;
   description: string;
@@ -40,7 +41,6 @@ export type TimelineEntry = {
   projects?: string[];
   subjects?: string[];
   description?: string;
-  color: string;
 };
 
 export type TechnicalSkill = {
@@ -58,6 +58,7 @@ export type SoftSkill = {
 export const PROJECTS: Project[] = [
   {
     name: "YS LEADGEN",
+    category: "SaaS Marketing Website",
     link: "https://ysleadgen.com/",
     image: "/ys-leadgen.webp",
     description:
@@ -67,6 +68,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "YS DESK",
+    category: "Support Platform Website",
     link: "https://ysdesk.com/",
     image: "/ys-desk.webp",
     description:
@@ -76,6 +78,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "CHENDUR DIGITALS",
+    category: "Digital Agency Website",
     link: "https://chendurdigital.com/",
     image: "/chendur-digitals.webp",
     description:
@@ -85,6 +88,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "YS ACADEMY",
+    category: "EdTech Course Portal",
     link: "https://courses.ysinnovations.com/",
     image: "/ys-academy.webp",
     description:
@@ -94,6 +98,7 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "VINMAGAL",
+    category: "Shopify E-Commerce Store",
     link: "https://vinmagal.com/",
     image: "/vinmagal.webp",
     description:
@@ -117,7 +122,6 @@ export const experienceData: TimelineEntry[] = [
       "Structuring type-safe scalable logic with TypeScript & React",
       "Designing high-converting landing pages using Elementor builder",
     ],
-    color: "from-blue-600 to-blue-800",
   },
 ];
 
@@ -133,7 +137,6 @@ export const educationData: TimelineEntry[] = [
       "Electronic Invoice System - Final Year Project",
       "AI-Based Credit Card Fraud Detection (Research Journal)",
     ],
-    color: "from-blue-500 to-blue-600",
   },
   {
     id: 2,
@@ -146,7 +149,6 @@ export const educationData: TimelineEntry[] = [
       "Home Services Booking Website - Final Year Project",
       "Thyroid Detection Using Machine Learning - Group Project",
     ],
-    color: "from-blue-400 to-blue-500",
   },
   {
     id: 3,
@@ -157,7 +159,6 @@ export const educationData: TimelineEntry[] = [
     grade: "65%",
     subjects: ["Computer Science", "Mathematics", "Physics", "Chemistry"],
     description: "Computer Science with Mathematics Stream",
-    color: "from-blue-300 to-blue-400",
   },
   {
     id: 4,
@@ -167,7 +168,6 @@ export const educationData: TimelineEntry[] = [
     year: "2017 - 2018",
     grade: "76%",
     description: "State Board with focus on Mathematics and Science",
-    color: "from-blue-200 to-blue-300",
   },
 ];
 
