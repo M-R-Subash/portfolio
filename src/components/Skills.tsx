@@ -94,7 +94,7 @@ export default function Skills() {
                   className="text-xs text-black/40 dark:text-white/40"
                 >
                   {tab === "tech"
-                    ? "Hover any skill to see where it shipped."
+                    ? "Hover or tap any skill to see where it shipped."
                     : "Core team & delivery habits."}
                 </motion.p>
               )}
@@ -138,10 +138,14 @@ export default function Skills() {
                           <button
                             key={skill.name}
                             type="button"
+                            onClick={() =>
+                              setHoveredSkill((prev) => (prev === skill.name ? null : skill.name))
+                            }
                             onMouseEnter={() => setHoveredSkill(skill.name)}
                             onMouseLeave={() => setHoveredSkill(null)}
                             onFocus={() => setHoveredSkill(skill.name)}
                             onBlur={() => setHoveredSkill(null)}
+                            aria-pressed={isHovered}
                             className={`group relative flex items-center gap-2.5 pb-1.5 text-left transition-opacity duration-300 ${
                               isDimmed ? "opacity-35" : "opacity-100"
                             }`}
@@ -152,23 +156,15 @@ export default function Skills() {
                             <span className="text-base font-medium tracking-tight sm:text-lg">
                               {skill.name}
                             </span>
-                            <span
-                              className={`font-mono text-[10px] text-[#3b66f5] transition-all duration-300 ${
-                                isHovered
-                                  ? "translate-x-0 opacity-100"
-                                  : "-translate-x-1 opacity-0"
-                              }`}
-                            >
-                              {skill.level}%
-                            </span>
 
-                            {/* Animated proficiency underline on hover */}
-                            <span className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-black/15 transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100 dark:bg-white/15">
-                              <span
-                                className="block h-full bg-[#3b66f5]"
-                                style={{ width: `${skill.level}%` }}
-                              />
-                            </span>
+                            {/* Animated accent underline when active or hovered */}
+                            <span
+                              className={`absolute bottom-0 left-0 h-[1.5px] w-full origin-left bg-[#3b66f5] transition-transform duration-300 ${
+                                isHovered
+                                  ? "scale-x-100"
+                                  : "scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                              }`}
+                            />
                           </button>
                         );
                       })}

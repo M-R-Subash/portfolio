@@ -5,11 +5,6 @@
 @theme {
   --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --color-surface-light: #f7f7f5;
-  --color-surface-dark: #111215;
-  --color-surface-elevated: #17181c;
-  --color-ink-light: #141517;
-  --color-ink-dark: #f2f2ef;
 }
 
 @layer base {

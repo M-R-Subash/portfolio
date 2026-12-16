@@ -42,6 +42,12 @@ export function useDialogTrap(
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
 
+      if (!container.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+        return;
+      }
+
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();

@@ -145,7 +145,7 @@ export default function Info() {
 
             <MagneticButton>
               <a
-                href="/Fresher - Frontend Developer - Subash M R.pdf"
+                href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-black/15 px-7 py-3.5 text-sm font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"

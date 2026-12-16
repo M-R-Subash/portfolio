@@ -12,7 +12,7 @@ export default function Home() {
     <>
       <PageEffects />
       <Navbar />
-      <main className="relative z-10 overflow-x-clip bg-[#f7f7f5] dark:bg-[#111215]">
+      <main id="main" tabIndex={-1} className="relative z-10 overflow-x-clip bg-[#f7f7f5] outline-none dark:bg-[#111215]">
         <Info />
         <Projects />
         <Experience />

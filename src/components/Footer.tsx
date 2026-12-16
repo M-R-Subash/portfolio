@@ -116,7 +116,7 @@ export default function Footer() {
 
           <MagneticButton strength={0.2}>
             <a
-              href="/Fresher - Frontend Developer - Subash M R.pdf"
+              href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517] dark:border-black/20 dark:hover:text-[#f7f7f5]"

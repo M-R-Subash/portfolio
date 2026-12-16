@@ -50,7 +50,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 140);
+      const nextScrolled = window.scrollY > 140;
+      setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
       const triggerY = window.innerHeight * 0.45;
       let current = 0;
@@ -60,7 +61,7 @@ export default function Navbar() {
           current = idx;
         }
       });
-      setActiveIndex(current);
+      setActiveIndex((prev) => (prev === current ? prev : current));
     };
 
     onScroll();
@@ -414,7 +415,7 @@ export default function Navbar() {
                 </div>
                 <div className="flex flex-wrap items-center gap-6 text-sm">
                   <a
-                    href="/Fresher - Frontend Developer - Subash M R.pdf"
+                    href="/resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 transition-opacity hover:opacity-60"

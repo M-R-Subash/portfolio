@@ -95,9 +95,9 @@ export default function Projects() {
     <section id="projects" className="relative px-6 py-24 sm:px-12 sm:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex items-end justify-between">
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-black/45 dark:text-white/45">
+          <h2 className="text-xs font-medium uppercase tracking-[0.22em] text-black/45 dark:text-white/45">
             Selected Work ({PROJECTS.length})
-          </p>
+          </h2>
           <p className="hidden text-xs text-black/45 dark:text-white/45 sm:block">
             Hover to preview · Click for details
           </p>
