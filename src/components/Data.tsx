@@ -9,8 +9,11 @@ import {
   FaCss3Alt,
   FaReact,
   FaGithub,
+  FaDatabase,
 } from "react-icons/fa";
 import {
+  SiNextdotjs,
+  SiPrisma,
   SiTailwindcss,
   SiJavascript,
   SiBootstrap,
@@ -187,6 +190,21 @@ export const technicalSkills: TechnicalSkill[] = [
     name: "JavaScript",
     icon: <SiJavascript className="text-5xl text-yellow-500" />,
     proof: "Lenis scroll & interactive UI flows",
+  },
+  {
+    name: "Next.js",
+    icon: <SiNextdotjs className="text-5xl text-current" />,
+    proof: "App Router, SSR & performance-focused full-stack apps",
+  },
+  {
+    name: "Prisma",
+    icon: <SiPrisma className="text-5xl text-teal-600 dark:text-teal-400" />,
+    proof: "Type-safe ORM schemas, migrations & relational queries",
+  },
+  {
+    name: "SQL",
+    icon: <FaDatabase className="text-5xl text-sky-600 dark:text-sky-400" />,
+    proof: "Relational database modeling, joins & query design",
   },
   {
     name: "TypeScript",

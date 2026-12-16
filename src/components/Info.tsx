@@ -131,7 +131,7 @@ export default function Info() {
             transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
             className="mt-5 text-4xl font-medium leading-[1.08] tracking-tight sm:text-6xl lg:text-[4.25rem]"
           >
-            Full Stack &amp; Frontend Developer crafting clean, fast web products.
+            Full Stack &amp; Next.js Developer crafting clean, fast web products.
           </motion.h1>
 
           <motion.p
@@ -143,8 +143,8 @@ export default function Info() {
             {clientConfig.isWorking ? "Currently" : "Previously"} a{" "}
             <span className="text-black/85 dark:text-white/85">{clientConfig.currentRole}</span> at{" "}
             <span className="text-black/85 dark:text-white/85">{clientConfig.currentCompany}</span>
-            , building responsive interfaces with React, TypeScript, Next.js, WordPress, and
-            Shopify.
+            , building full-stack web apps with Next.js, React, TypeScript, Prisma, SQL,
+            WordPress, and Shopify.
           </motion.p>
 
           <motion.div

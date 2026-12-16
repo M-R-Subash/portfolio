@@ -22,11 +22,11 @@ const DESCRIPTION = `Portfolio of Subash M R, ${
   clientConfig.isWorking ? "currently" : "previously"
 } a ${clientConfig.currentRole} at ${
   clientConfig.currentCompany
-}. Frontend developer working with React, TypeScript, WordPress, WooCommerce and Shopify.`;
+}. Full Stack & Next.js developer working with Next.js, React, TypeScript, Prisma, SQL, WordPress, WooCommerce and Shopify.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Subash M R | Frontend Engineer & Designer",
+  title: "Subash M R | Full Stack & Next.js Developer",
   description: DESCRIPTION,
   icons: {
     icon: "/logo.webp",
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Subash M R | Frontend Engineer & Designer",
+    title: "Subash M R | Full Stack & Next.js Developer",
     description: DESCRIPTION,
     siteName: "Subash M R",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Subash M R | Frontend Engineer & Designer",
+    title: "Subash M R | Full Stack & Next.js Developer",
     description: DESCRIPTION,
   },
 };
@@ -74,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Subash M R",
-              jobTitle: "Full Stack & Frontend Developer",
+              jobTitle: "Full Stack & Next.js Developer",
               url: SITE_URL,
               email: `mailto:${clientConfig.email}`,
               address: {

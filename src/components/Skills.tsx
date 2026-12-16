@@ -7,13 +7,13 @@ import { softSkills, technicalSkills } from "./Data";
 const TECH_GROUPS = [
   {
     num: "01",
-    title: "Frontend & Core",
-    names: ["React", "TypeScript", "JavaScript", "HTML5", "GitHub"],
+    title: "Full Stack & Core",
+    names: ["Next.js", "React", "TypeScript", "Prisma", "SQL", "JavaScript", "GitHub"],
   },
   {
     num: "02",
-    title: "Styling & UI",
-    names: ["Tailwind", "CSS3", "Bootstrap"],
+    title: "UI & Styling",
+    names: ["Tailwind", "CSS3", "Bootstrap", "HTML5"],
   },
   {
     num: "03",

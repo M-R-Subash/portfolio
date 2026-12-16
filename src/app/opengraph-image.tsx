@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { clientConfig } from "@/lib/config";
 
-export const alt = "Subash M R — Full Stack & Frontend Developer";
+export const alt = "Subash M R — Full Stack & Next.js Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -55,13 +55,13 @@ export default function Image() {
               textTransform: "uppercase",
             }}
           >
-            Full Stack & Frontend Developer
+            Full Stack & Next.js Developer
           </span>
           <span style={{ fontSize: 92, fontWeight: 600, lineHeight: 1.04, letterSpacing: "-0.03em" }}>
             Subash M R
           </span>
           <span style={{ fontSize: 32, color: "rgba(247,247,245,0.68)", marginTop: 22 }}>
-            React · Next.js · TypeScript · WordPress · Shopify
+            Next.js · React · TypeScript · Prisma · SQL
           </span>
         </div>
 
