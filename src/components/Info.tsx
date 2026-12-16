@@ -66,7 +66,7 @@ export default function Info() {
   return (
     <section
       ref={heroRef}
-      id="about"
+      id="home"
       className="relative flex min-h-[calc(100vh-88px)] flex-col justify-between overflow-hidden pb-6 pt-8 sm:pt-14"
     >
       <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-12 px-6 sm:px-12 lg:grid-cols-12">

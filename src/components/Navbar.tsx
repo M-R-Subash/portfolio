@@ -10,9 +10,9 @@ import { clientConfig } from "@/lib/config";
 import { LuArrowUpRight, LuCopyright, LuMoon, LuSun } from "react-icons/lu";
 
 const SECTIONS = [
-  { num: "01", label: "Home", href: "#", id: "about" },
+  { num: "01", label: "Home", href: "#", id: "home" },
   { num: "02", label: "Work", href: "#projects", id: "projects" },
-  { num: "03", label: "About", href: "#experience", id: "experience" },
+  { num: "03", label: "Experience", href: "#experience", id: "experience" },
   { num: "04", label: "Skills", href: "#skills", id: "skills" },
   { num: "05", label: "Education", href: "#education", id: "education" },
   { num: "06", label: "Contact", href: "#contact", id: "contact" },
@@ -20,7 +20,7 @@ const SECTIONS = [
 
 const HERO_ITEMS = [
   { label: "Work", href: "#projects" },
-  { label: "About", href: "#experience" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -65,6 +65,9 @@ export default function Navbar() {
           current = idx;
         }
       });
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+        current = SECTIONS.length - 1;
+      }
       setActiveIndex((prev) => (prev === current ? prev : current));
     };
 
@@ -247,7 +250,7 @@ export default function Navbar() {
           >
             {/* Rolling current section + theme pill */}
             <div className="flex items-center gap-2 rounded-full border border-black/10 bg-[#f7f7f5]/85 py-1.5 pl-4 pr-1.5 shadow-[0_12px_35px_-10px_rgba(0,0,0,0.2)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/85 dark:shadow-[0_12px_35px_-10px_rgba(0,0,0,0.65)]">
-              <div className="relative flex h-5 w-24 items-center overflow-hidden">
+              <div className="relative flex h-5 w-28 items-center overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={currentSection.id}

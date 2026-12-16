@@ -5,33 +5,13 @@ import Lenis from "lenis";
 import { AnimatePresence } from "framer-motion";
 import Preloader from "./Preloader";
 
-const PRELOADER_KEY = "portfolio-preloader-loaded-at";
-const ONE_DAY = 24 * 60 * 60 * 1000;
-
 /**
  * Browser-only extras: clean curtain preloader and Lenis inertial smooth scrolling.
  */
 export default function PageEffects() {
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    try {
-      const lastLoaded = localStorage.getItem(PRELOADER_KEY);
-      if (lastLoaded && Date.now() - parseInt(lastLoaded, 10) < ONE_DAY) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setIsLoading(false);
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
-
   const handlePreloaderComplete = useCallback(() => {
-    try {
-      localStorage.setItem(PRELOADER_KEY, Date.now().toString());
-    } catch {
-      // Ignore storage errors
-    }
     setIsLoading(false);
   }, []);
 
