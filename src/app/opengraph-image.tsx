@@ -17,7 +17,7 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           background: "#141517",
-          color: "#f7f7f5",
+          color: "#f9f6f0",
           padding: "72px",
           fontFamily: "sans-serif",
         }}

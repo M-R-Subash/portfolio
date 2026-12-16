@@ -14,7 +14,7 @@
 
   body {
     font-family: var(--font-sans);
-    @apply bg-[#f7f7f5] text-[#141517] dark:bg-[#111215] dark:text-[#f2f2ef] antialiased;
+    @apply bg-[#f9f6f0] text-[#141517] dark:bg-[#111215] dark:text-[#f2f2ef] antialiased;
   }
 
   :focus-visible {
@@ -23,7 +23,7 @@
   }
 
   ::selection {
-    @apply bg-[#141517] text-[#f7f7f5] dark:bg-[#f2f2ef] dark:text-[#111215];
+    @apply bg-[#141517] text-[#f9f6f0] dark:bg-[#f2f2ef] dark:text-[#111215];
   }
 
   ::-webkit-scrollbar {

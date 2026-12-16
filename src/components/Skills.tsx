@@ -54,7 +54,7 @@ export default function Skills() {
                   onClick={() => setTab(item.id)}
                   className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors duration-300 ${
                     active
-                      ? "text-[#f7f7f5] dark:text-[#111215]"
+                      ? "text-[#f9f6f0] dark:text-[#111215]"
                       : "text-black/60 hover:text-black dark:text-white/60 dark:hover:text-white"
                   }`}
                 >

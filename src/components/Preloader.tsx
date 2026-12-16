@@ -53,7 +53,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
         y: "calc(-100% - 130px)",
         transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1] },
       }}
-      className="preloader-overlay fixed inset-0 z-[9999] flex select-none flex-col justify-between bg-[#141517] px-6 py-7 text-[#f7f7f5] sm:px-12 sm:py-9"
+      className="preloader-overlay fixed inset-0 z-[9999] flex select-none flex-col justify-between bg-[#141517] px-6 py-7 text-[#f9f6f0] sm:px-12 sm:py-9"
     >
       {/* Top editorial bar */}
       <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-white/45 sm:text-[11px]">

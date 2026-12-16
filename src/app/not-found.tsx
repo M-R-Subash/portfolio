@@ -5,7 +5,7 @@ import { LuArrowLeft } from "react-icons/lu";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[#f7f7f5] px-6 text-center text-[#141517] dark:bg-[#111215] dark:text-[#f2f2ef]">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-[#f9f6f0] px-6 text-center text-[#141517] dark:bg-[#111215] dark:text-[#f2f2ef]">
       <p className="font-mono text-xs uppercase tracking-[0.25em] text-black/45 dark:text-white/45">
         404 · Page Not Found
       </p>
@@ -20,7 +20,7 @@ export default function NotFound() {
         <MagneticButton>
           <Link
             href="/"
-            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#141517] px-7 py-3.5 text-sm font-medium text-[#f7f7f5] transition-colors duration-300 hover:text-white dark:bg-[#f2f2ef] dark:text-[#111215] dark:hover:text-white"
+            className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#141517] px-7 py-3.5 text-sm font-medium text-[#f9f6f0] transition-colors duration-300 hover:text-white dark:bg-[#f2f2ef] dark:text-[#111215] dark:hover:text-white"
           >
             <CircleFill className="bg-[#3b66f5]" />
             <span className="relative z-10 flex items-center gap-2">

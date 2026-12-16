@@ -327,7 +327,7 @@ export default function Projects() {
             opacity: hoveredIndex !== null ? 1 : 0,
           }}
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="relative -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-black/10 bg-[#f7f7f5]/95 p-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/95 dark:shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)]"
+          className="relative -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-black/10 bg-white/95 p-2.5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/95 dark:shadow-[0_18px_40px_-14px_rgba(0,0,0,0.45)]"
         >
           {/* Sweeping perimeter border progress while holding hover */}
           <motion.div
@@ -448,14 +448,14 @@ export default function Projects() {
               animate={{ y: 0 }}
               exit={reduceMotion ? undefined : { y: "calc(100% + 120px)" }}
               transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-              className="fixed inset-x-0 bottom-0 z-50 flex h-[74vh] max-h-[670px] flex-col justify-between bg-[#f7f7f5] text-[#141517] shadow-2xl dark:bg-[#17181c] dark:text-[#f2f2ef]"
+              className="fixed inset-x-0 bottom-0 z-50 flex h-[74vh] max-h-[670px] flex-col justify-between bg-white text-[#141517] shadow-2xl dark:bg-[#17181c] dark:text-[#f2f2ef]"
             >
               {/* Animated SVG Curved Top Arc matching Footer */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 1440 110"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute inset-x-0 -top-[109px] h-[110px] w-full fill-[#f7f7f5] dark:fill-[#17181c]"
+                className="pointer-events-none absolute inset-x-0 -top-[109px] h-[110px] w-full fill-white dark:fill-[#17181c]"
               >
                 <motion.path
                   initial={{ d: "M0,110 Q720,-40 1440,110 L1440,110 L0,110 Z" }}
@@ -472,7 +472,7 @@ export default function Projects() {
                     type="button"
                     onClick={() => setSelectedIndex(null)}
                     aria-label="Close project view"
-                    className="group relative grid h-12 w-12 place-items-center overflow-hidden rounded-full bg-[#f7f7f5] text-[#141517] shadow-2xl transition-colors duration-300 hover:text-white dark:bg-[#17181c] dark:text-[#f2f2ef] dark:hover:text-white"
+                    className="group relative grid h-12 w-12 place-items-center overflow-hidden rounded-full bg-white text-[#141517] shadow-2xl transition-colors duration-300 hover:text-white dark:bg-[#17181c] dark:text-[#f2f2ef] dark:hover:text-white"
                   >
                     <CircleFill className="bg-[#3b66f5]" />
                     <span className="relative z-10">
@@ -497,7 +497,7 @@ export default function Projects() {
                       type="button"
                       onClick={() => stepProject(-1)}
                       aria-label="Previous project"
-                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-4 py-2 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"
+                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-4 py-2 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f9f6f0] dark:border-white/20 dark:hover:text-[#111215]"
                     >
                       <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
                       <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -510,7 +510,7 @@ export default function Projects() {
                       type="button"
                       onClick={() => stepProject(1)}
                       aria-label="Next project"
-                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-4 py-2 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"
+                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-4 py-2 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f9f6f0] dark:border-white/20 dark:hover:text-[#111215]"
                     >
                       <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
                       <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -624,7 +624,7 @@ export default function Projects() {
                       type="button"
                       onClick={() => stepProject(-1)}
                       aria-label="Previous project"
-                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"
+                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f9f6f0] dark:border-white/20 dark:hover:text-[#111215]"
                     >
                       <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
                       <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -637,7 +637,7 @@ export default function Projects() {
                       type="button"
                       onClick={() => stepProject(1)}
                       aria-label="Next project"
-                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"
+                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f9f6f0] dark:border-white/20 dark:hover:text-[#111215]"
                     >
                       <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
                       <span className="relative z-10 inline-flex items-center gap-1.5">

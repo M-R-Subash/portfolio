@@ -96,6 +96,15 @@ export default function Info() {
               />
             </motion.div>
           </div>
+
+          <div className="mt-3.5 flex w-full max-w-[22rem] items-baseline justify-between border-t border-black/10 pt-3 dark:border-white/10">
+            <span className="text-sm font-medium tracking-tight text-black/85 dark:text-white/85">
+              Subash M R
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-black/45 dark:text-white/45">
+              Full Stack Dev
+            </span>
+          </div>
         </motion.div>
 
         {/* Right: Clean editorial intro */}
@@ -140,7 +149,9 @@ export default function Info() {
             transition={{ duration: 0.65, delay: 0.22 }}
             className="mt-6 max-w-xl text-base leading-relaxed text-black/65 dark:text-white/65 sm:text-lg"
           >
-            {clientConfig.isWorking ? "Currently" : "Previously"} a{" "}
+            I&apos;m{" "}
+            <span className="font-medium text-black dark:text-white">Subash M R</span> —{" "}
+            {clientConfig.isWorking ? "currently" : "previously"} a{" "}
             <span className="text-black/85 dark:text-white/85">{clientConfig.currentRole}</span> at{" "}
             <span className="text-black/85 dark:text-white/85">{clientConfig.currentCompany}</span>
             , building full-stack web apps with Next.js, React, TypeScript, Prisma, SQL,
@@ -156,7 +167,7 @@ export default function Info() {
             <MagneticButton>
               <a
                 href="#projects"
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#141517] px-7 py-3.5 text-sm font-medium text-[#f7f7f5] transition-colors duration-300 hover:text-white dark:bg-[#f2f2ef] dark:text-[#111215] dark:hover:text-white"
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[#141517] px-7 py-3.5 text-sm font-medium text-[#f9f6f0] transition-colors duration-300 hover:text-white dark:bg-[#f2f2ef] dark:text-[#111215] dark:hover:text-white"
               >
                 <CircleFill className="bg-[#3b66f5]" />
                 <span className="relative z-10 flex items-center gap-2.5">
@@ -171,7 +182,7 @@ export default function Info() {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-black/15 px-7 py-3.5 text-sm font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full border border-black/15 px-7 py-3.5 text-sm font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f9f6f0] dark:border-white/20 dark:hover:text-[#111215]"
               >
                 <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
                 <span className="relative z-10 flex items-center gap-2">

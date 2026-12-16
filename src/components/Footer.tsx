@@ -57,7 +57,7 @@ export default function Footer() {
     <footer
       ref={footerRef}
       id="contact"
-      className="relative z-0 overflow-hidden bg-[#141517] px-6 pb-10 pt-28 text-[#f7f7f5] dark:bg-[#f7f7f5] dark:text-[#141517] sm:px-12 sm:pt-32"
+      className="relative z-0 overflow-hidden bg-[#141517] px-6 pb-10 pt-28 text-[#f9f6f0] dark:bg-[#f9f6f0] dark:text-[#141517] sm:px-12 sm:pt-32"
     >
       {/* Curved arc from main section that flattens as the footer reveals */}
       <motion.div
@@ -68,7 +68,7 @@ export default function Footer() {
         <svg
           viewBox="0 0 1440 150"
           preserveAspectRatio="none"
-          className="h-full w-full fill-[#f7f7f5] dark:fill-[#111215]"
+          className="h-full w-full fill-[#f9f6f0] dark:fill-[#111215]"
         >
           <path d="M0,0 L1440,0 L1440,16 Q720,150 0,16 Z" />
         </svg>
@@ -94,7 +94,7 @@ export default function Footer() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="group relative grid h-28 w-28 place-items-center overflow-hidden rounded-full bg-[#3b66f5] text-sm font-medium text-white shadow-xl transition-colors duration-300 hover:text-[#141517] dark:hover:text-[#f7f7f5] sm:h-36 sm:w-36"
+                  className="group relative grid h-28 w-28 place-items-center overflow-hidden rounded-full bg-[#3b66f5] text-sm font-medium text-white shadow-xl transition-colors duration-300 hover:text-[#141517] dark:hover:text-[#f9f6f0] sm:h-36 sm:w-36"
                 >
                   <CircleFill className="bg-white dark:bg-[#141517]" />
                   <span className="relative z-10">{copied ? "Copied!" : "Get in touch"}</span>
@@ -108,7 +108,7 @@ export default function Footer() {
           <MagneticButton strength={0.2}>
             <a
               href={`mailto:${EMAIL}`}
-              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517] dark:border-black/20 dark:hover:text-[#f7f7f5]"
+              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517] dark:border-black/20 dark:hover:text-[#f9f6f0]"
             >
               <CircleFill className="bg-white dark:bg-[#141517]" />
               <span className="relative z-10">{EMAIL}</span>
@@ -120,7 +120,7 @@ export default function Footer() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517] dark:border-black/20 dark:hover:text-[#f7f7f5]"
+              className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-3.5 text-sm transition-colors duration-300 hover:border-transparent hover:text-[#141517] dark:border-black/20 dark:hover:text-[#f9f6f0]"
             >
               <CircleFill className="bg-white dark:bg-[#141517]" />
               <span className="relative z-10 flex items-center gap-2">

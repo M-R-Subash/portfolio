@@ -249,7 +249,7 @@ export default function Navbar() {
             className="fixed right-5 top-5 z-[70] flex items-center gap-3 sm:right-9 sm:top-7"
           >
             {/* Rolling current section + theme pill */}
-            <div className="flex items-center gap-2 rounded-full border border-black/10 bg-[#f7f7f5]/85 py-1.5 pl-4 pr-1.5 shadow-[0_12px_35px_-10px_rgba(0,0,0,0.2)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/85 dark:shadow-[0_12px_35px_-10px_rgba(0,0,0,0.65)]">
+            <div className="flex items-center gap-2 rounded-full border border-black/10 bg-white/90 py-1.5 pl-4 pr-1.5 shadow-[0_12px_35px_-10px_rgba(0,0,0,0.2)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/85 dark:shadow-[0_12px_35px_-10px_rgba(0,0,0,0.65)]">
               <div className="relative flex h-5 w-28 items-center overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.span
@@ -290,7 +290,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen((open) => !open)}
                 aria-expanded={menuOpen}
                 aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-                className="group relative grid h-14 w-14 place-items-center overflow-hidden rounded-full border border-black/10 bg-[#f7f7f5]/90 text-[#141517] shadow-2xl backdrop-blur-xl transition-colors duration-300 hover:border-transparent hover:text-white dark:border-white/15 dark:bg-[#17181c]/90 dark:text-[#f2f2ef] dark:hover:text-white"
+                className="group relative grid h-14 w-14 place-items-center overflow-hidden rounded-full border border-black/10 bg-white/90 text-[#141517] shadow-2xl backdrop-blur-xl transition-colors duration-300 hover:border-transparent hover:text-white dark:border-white/15 dark:bg-[#17181c]/90 dark:text-[#f2f2ef] dark:hover:text-white"
               >
                 <CircleFill className="bg-[#3b66f5]" />
 
@@ -363,14 +363,14 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "calc(100% + 100px)" }}
               transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
-              className="fixed inset-y-0 right-0 z-[60] flex w-full max-w-md flex-col justify-between bg-[#f7f7f5] px-10 pb-10 pt-24 text-[#141517] shadow-2xl dark:bg-[#17181c] dark:text-[#f2f2ef] sm:px-14"
+              className="fixed inset-y-0 right-0 z-[60] flex w-full max-w-md flex-col justify-between bg-white px-10 pb-10 pt-24 text-[#141517] shadow-2xl dark:bg-[#17181c] dark:text-[#f2f2ef] sm:px-14"
             >
               {/* Animated SVG Curved Left Edge */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 100 1000"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute -left-[99px] top-0 h-full w-[100px] fill-[#f7f7f5] dark:fill-[#17181c]"
+                className="pointer-events-none absolute -left-[99px] top-0 h-full w-[100px] fill-white dark:fill-[#17181c]"
               >
                 <motion.path
                   initial={{ d: "M100 0 L100 1000 Q-120 500 100 0" }}
