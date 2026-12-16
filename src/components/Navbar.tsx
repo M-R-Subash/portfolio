@@ -400,7 +400,24 @@ export default function Navbar() {
                         <MagneticButton strength={0.18}>
                           <a
                             href={item.href}
-                            onClick={() => setMenuOpen(false)}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setMenuOpen(false);
+                              const target = item.href;
+                              window.requestAnimationFrame(() => {
+                                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                                  if (target === "#") {
+                                    window.scrollTo({ top: 0 });
+                                  } else {
+                                    document.querySelector(target)?.scrollIntoView();
+                                  }
+                                } else {
+                                  window.dispatchEvent(
+                                    new CustomEvent("portfolio:scroll-to", { detail: target }),
+                                  );
+                                }
+                              });
+                            }}
                             className="group flex items-center gap-4 py-1 text-4xl font-medium tracking-tight transition-opacity hover:opacity-75 sm:text-5xl"
                           >
                             <span

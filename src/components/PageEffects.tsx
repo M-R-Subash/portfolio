@@ -61,10 +61,24 @@ export default function PageEffects() {
       if (locked) lenis.stop();
       else lenis.start();
     };
+    const onScrollTo = (e: Event) => {
+      const target = (e as CustomEvent<string>).detail;
+      lenis.start();
+      if (!target || target === "#") {
+        lenis.scrollTo(0, { duration: 1.3 });
+        return;
+      }
+      const el = document.querySelector(target);
+      if (el instanceof HTMLElement) {
+        lenis.scrollTo(el, { duration: 1.3 });
+      }
+    };
     window.addEventListener("portfolio:scroll-lock", onScrollLock);
+    window.addEventListener("portfolio:scroll-to", onScrollTo);
 
     return () => {
       window.removeEventListener("portfolio:scroll-lock", onScrollLock);
+      window.removeEventListener("portfolio:scroll-to", onScrollTo);
       resizeObserver.disconnect();
       cancelAnimationFrame(rafId);
       lenis.destroy();
