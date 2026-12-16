@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Lenis from "lenis";
 import { AnimatePresence } from "framer-motion";
 import Preloader from "./Preloader";
@@ -26,14 +26,14 @@ export default function PageEffects() {
     }
   }, []);
 
-  const handlePreloaderComplete = () => {
+  const handlePreloaderComplete = useCallback(() => {
     try {
       localStorage.setItem(PRELOADER_KEY, Date.now().toString());
     } catch {
       // Ignore storage errors
     }
     setIsLoading(false);
-  };
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

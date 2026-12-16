@@ -19,6 +19,8 @@ export default function CircleFill({ className = "bg-[#3b66f5]" }: CircleFillPro
     const parent = circle?.parentElement;
     if (!circle || !parent) return;
 
+    const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
     const getCoords = (e: PointerEvent) => {
       const rect = parent.getBoundingClientRect();
       return {
@@ -29,8 +31,7 @@ export default function CircleFill({ className = "bg-[#3b66f5]" }: CircleFillPro
     };
 
     const onEnter = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (e.pointerType !== "mouse" || reduceMotionQuery.matches) return;
 
       const { x, y, size } = getCoords(e);
       circle.style.width = `${size}px`;

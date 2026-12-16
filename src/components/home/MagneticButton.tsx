@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 type MagneticButtonProps = {
   children: React.ReactNode;
@@ -18,6 +18,7 @@ export default function MagneticButton({
   strength = 0.32,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
@@ -25,8 +26,7 @@ export default function MagneticButton({
   const springY = useSpring(y, { stiffness: 220, damping: 18, mass: 0.2 });
 
   const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (e.pointerType !== "mouse" || reduceMotion) return;
     const el = ref.current;
     if (!el) return;
 

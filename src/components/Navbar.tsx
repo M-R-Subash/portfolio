@@ -50,7 +50,10 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
+    let rafId = 0;
+
+    const measure = () => {
+      rafId = 0;
       const nextScrolled = window.scrollY > 140;
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
@@ -65,9 +68,17 @@ export default function Navbar() {
       setActiveIndex((prev) => (prev === current ? prev : current));
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(measure);
+    };
+
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {

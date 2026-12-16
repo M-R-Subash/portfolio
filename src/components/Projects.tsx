@@ -63,14 +63,10 @@ export default function Projects() {
   const rawTilt = useTransform(velocityX, [-1800, 0, 1800], [-4.5, 0, 4.5]);
   const smoothTilt = useSpring(rawTilt, { stiffness: 220, damping: 24 });
 
-  useEffect(() => {
-    const onWindowMove = (e: MouseEvent) => {
-      cursorX.set(e.clientX);
-      cursorY.set(e.clientY);
-    };
-    window.addEventListener("mousemove", onWindowMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onWindowMove);
-  }, [cursorX, cursorY]);
+  const handleSectionMove = (e: React.MouseEvent<HTMLElement>) => {
+    cursorX.set(e.clientX);
+    cursorY.set(e.clientY);
+  };
 
   const handleRowEnter = (index: number, e: React.MouseEvent<HTMLButtonElement>) => {
     if (hoveredIndex === null) {
@@ -118,7 +114,11 @@ export default function Projects() {
   }, [selectedIndex, stepProject]);
 
   return (
-    <section id="projects" className="relative px-6 py-24 sm:px-12 sm:py-32">
+    <section
+      id="projects"
+      onMouseMove={handleSectionMove}
+      className="relative px-6 py-24 sm:px-12 sm:py-32"
+    >
       <motion.div
         animate={
           reduceMotion

@@ -22,11 +22,11 @@ const TECH_GROUPS = [
   },
 ];
 
+const SKILL_BY_NAME = new Map(technicalSkills.map((s) => [s.name, s]));
+
 export default function Skills() {
   const [tab, setTab] = useState<"tech" | "soft">("tech");
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
-
-  const skillByName = new Map(technicalSkills.map((s) => [s.name, s]));
 
   return (
     <section id="skills" className="px-6 py-24 sm:px-12 sm:py-32">
@@ -73,7 +73,7 @@ export default function Skills() {
 
           <div className="mt-6 min-h-[2.75rem]">
             <AnimatePresence mode="wait">
-              {tab === "tech" && hoveredSkill && skillByName.get(hoveredSkill) ? (
+              {tab === "tech" && hoveredSkill && SKILL_BY_NAME.get(hoveredSkill) ? (
                 <motion.p
                   key={hoveredSkill}
                   initial={{ opacity: 0, y: 6 }}
@@ -83,7 +83,7 @@ export default function Skills() {
                   className="border-l-2 border-[#3b66f5] pl-3 text-xs leading-relaxed text-black/65 dark:text-white/65"
                 >
                   <span className="font-medium text-black dark:text-white">{hoveredSkill}: </span>
-                  {skillByName.get(hoveredSkill)?.proof}
+                  {SKILL_BY_NAME.get(hoveredSkill)?.proof}
                 </motion.p>
               ) : (
                 <motion.p
@@ -129,7 +129,7 @@ export default function Skills() {
 
                     <div className="flex flex-wrap gap-x-7 gap-y-4 sm:col-span-8">
                       {group.names.map((name) => {
-                        const skill = skillByName.get(name);
+                        const skill = SKILL_BY_NAME.get(name);
                         if (!skill) return null;
                         const isHovered = hoveredSkill === skill.name;
                         const isDimmed = hoveredSkill !== null && !isHovered;
