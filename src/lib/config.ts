@@ -10,6 +10,7 @@ function toBool(value: string | undefined, fallback: boolean): boolean {
 const isWorking = toBool(process.env.NEXT_PUBLIC_IS_WORKING, true);
 
 export const clientConfig = {
+  email: "mrsubash1615@gmail.com",
   isWorking,
   openToWork: !isWorking,
   availabilityText:

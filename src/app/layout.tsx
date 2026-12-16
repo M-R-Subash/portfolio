@@ -76,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               name: "Subash M R",
               jobTitle: "Full Stack & Frontend Developer",
               url: SITE_URL,
-              email: "mailto:subashmr1301@gmail.com",
+              email: `mailto:${clientConfig.email}`,
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Coimbatore",

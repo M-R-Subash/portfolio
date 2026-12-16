@@ -8,7 +8,7 @@ import CircleFill from "./home/CircleFill";
 import { clientConfig } from "@/lib/config";
 import { LuArrowUpRight } from "react-icons/lu";
 
-const EMAIL = "subashmr1301@gmail.com";
+const EMAIL = clientConfig.email;
 
 export default function Footer() {
   const footerRef = useRef<HTMLElement>(null);

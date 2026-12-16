@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useScroll } from "framer-motion";
 import MagneticButton from "./home/MagneticButton";
 import CircleFill from "./home/CircleFill";
 import { useDialogTrap } from "./home/useDialogTrap";
+import { clientConfig } from "@/lib/config";
 import { LuArrowUpRight, LuMoon, LuSun } from "react-icons/lu";
 
 const SECTIONS = [
@@ -404,7 +405,7 @@ export default function Navbar() {
                     type="button"
                     onClick={async () => {
                       try {
-                        await navigator.clipboard.writeText("subashmr1301@gmail.com");
+                        await navigator.clipboard.writeText(clientConfig.email);
                         setCopiedEmail(true);
                         window.setTimeout(() => setCopiedEmail(false), 1800);
                       } catch {
@@ -413,7 +414,7 @@ export default function Navbar() {
                     }}
                     className="font-mono text-[11px] text-black/75 underline decoration-black/30 underline-offset-4 transition-opacity hover:opacity-70 dark:text-white/75 dark:decoration-white/30"
                   >
-                    {copiedEmail ? "Copied!" : "subashmr1301@gmail.com"}
+                    {copiedEmail ? "Copied!" : clientConfig.email}
                   </button>
                 </div>
                 <div className="flex flex-wrap items-center gap-6 text-sm">
