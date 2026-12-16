@@ -309,7 +309,7 @@ export default function Projects() {
               animate={{ y: 0 }}
               exit={reduceMotion ? undefined : { y: "calc(100% + 120px)" }}
               transition={{ duration: 0.72, ease: [0.76, 0, 0.24, 1] }}
-              className="fixed inset-x-0 bottom-0 z-50 flex h-[86vh] max-h-[800px] flex-col justify-between bg-[#f7f7f5] text-[#141517] shadow-2xl dark:bg-[#17181c] dark:text-[#f2f2ef]"
+              className="fixed inset-x-0 bottom-0 z-50 flex h-[74vh] max-h-[670px] flex-col justify-between bg-[#f7f7f5] text-[#141517] shadow-2xl dark:bg-[#17181c] dark:text-[#f2f2ef]"
             >
               {/* Animated SVG Curved Top Arc matching Footer */}
               <svg
@@ -326,8 +326,25 @@ export default function Projects() {
                 />
               </svg>
 
+              {/* Centered Close Button floating in the empty space above the curve */}
+              <div className="absolute -top-[88px] left-1/2 z-20 -translate-x-1/2 sm:-top-[96px]">
+                <MagneticButton strength={0.3}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIndex(null)}
+                    aria-label="Close project view"
+                    className="group relative grid h-12 w-12 place-items-center overflow-hidden rounded-full bg-[#f7f7f5] text-[#141517] shadow-2xl transition-colors duration-300 hover:text-white dark:bg-[#17181c] dark:text-[#f2f2ef] dark:hover:text-white"
+                  >
+                    <CircleFill className="bg-[#3b66f5]" />
+                    <span className="relative z-10">
+                      <LuX aria-hidden="true" className="h-4 w-4" />
+                    </span>
+                  </button>
+                </MagneticButton>
+              </div>
+
               {/* Top Sheet Header */}
-              <div className="mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between border-b border-black/10 px-6 pb-4 pt-2 dark:border-white/10 sm:px-12">
+              <div className="mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between border-b border-black/10 px-6 pb-3.5 pt-1 dark:border-white/10 sm:px-12">
                 <div className="flex items-center gap-3">
                   <span className="h-2 w-2 rounded-full bg-[#3b66f5]" />
                   <span className="font-mono text-xs uppercase tracking-[0.2em] text-black/55 dark:text-white/55">
@@ -335,36 +352,38 @@ export default function Projects() {
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => stepProject(-1)}
-                    aria-label="Previous project"
-                    className="hidden items-center gap-1.5 rounded-full border border-black/15 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black sm:inline-flex"
-                  >
-                    <LuArrowLeft aria-hidden="true" className="h-3.5 w-3.5" /> Prev
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => stepProject(1)}
-                    aria-label="Next project"
-                    className="hidden items-center gap-1.5 rounded-full border border-black/15 px-3.5 py-2 text-xs font-medium transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black sm:inline-flex"
-                  >
-                    Next <LuArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedIndex(null)}
-                    aria-label="Close project view"
-                    className="ml-1 grid h-10 w-10 place-items-center rounded-full border border-black/15 transition-colors hover:bg-black hover:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-black"
-                  >
-                    <LuX aria-hidden="true" className="h-4 w-4" />
-                  </button>
+                <div className="hidden items-center gap-2 sm:flex">
+                  <MagneticButton strength={0.2}>
+                    <button
+                      type="button"
+                      onClick={() => stepProject(-1)}
+                      aria-label="Previous project"
+                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-4 py-2 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"
+                    >
+                      <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        <LuArrowLeft aria-hidden="true" className="h-3.5 w-3.5" /> Prev
+                      </span>
+                    </button>
+                  </MagneticButton>
+                  <MagneticButton strength={0.2}>
+                    <button
+                      type="button"
+                      onClick={() => stepProject(1)}
+                      aria-label="Next project"
+                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-4 py-2 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"
+                    >
+                      <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        Next <LuArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
+                    </button>
+                  </MagneticButton>
                 </div>
               </div>
 
               {/* Split Case-Study Body */}
-              <div className="relative flex-1 overflow-y-auto px-6 py-8 sm:px-12 lg:flex lg:items-center lg:overflow-hidden">
+              <div className="relative flex-1 overflow-y-auto px-6 py-5 sm:px-12 lg:flex lg:items-center lg:overflow-hidden">
                 <div className="mx-auto w-full max-w-7xl">
                   <AnimatePresence mode="wait" custom={direction}>
                     <motion.div
@@ -458,22 +477,32 @@ export default function Projects() {
                 </span>
 
                 <div className="flex items-center gap-2 sm:hidden">
-                  <button
-                    type="button"
-                    onClick={() => stepProject(-1)}
-                    aria-label="Previous project"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium dark:border-white/20"
-                  >
-                    <LuArrowLeft aria-hidden="true" className="h-3.5 w-3.5" /> Prev
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => stepProject(1)}
-                    aria-label="Next project"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium dark:border-white/20"
-                  >
-                    Next <LuArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-                  </button>
+                  <MagneticButton strength={0.2}>
+                    <button
+                      type="button"
+                      onClick={() => stepProject(-1)}
+                      aria-label="Previous project"
+                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"
+                    >
+                      <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        <LuArrowLeft aria-hidden="true" className="h-3.5 w-3.5" /> Prev
+                      </span>
+                    </button>
+                  </MagneticButton>
+                  <MagneticButton strength={0.2}>
+                    <button
+                      type="button"
+                      onClick={() => stepProject(1)}
+                      aria-label="Next project"
+                      className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-black/15 px-3.5 py-1.5 text-xs font-medium transition-colors duration-300 hover:border-transparent hover:text-[#f7f7f5] dark:border-white/20 dark:hover:text-[#111215]"
+                    >
+                      <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
+                      <span className="relative z-10 inline-flex items-center gap-1.5">
+                        Next <LuArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                      </span>
+                    </button>
+                  </MagneticButton>
                 </div>
 
                 <span className="hidden font-mono text-[10px] text-black/40 dark:text-white/40 sm:inline">

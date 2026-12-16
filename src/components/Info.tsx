@@ -33,17 +33,20 @@ export default function Info() {
   const baseX = useMotionValue(0);
   const scrollVelocity = useVelocity(scrollY);
   const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 350 });
-  const velocityFactor = useTransform(smoothVelocity, [0, 1200], [0, 3.2], { clamp: false });
+  const velocityFactor = useTransform(smoothVelocity, [-1200, 0, 1200], [-2.2, 0, 2.2], {
+    clamp: true,
+  });
   const direction = useRef(-1);
 
   useAnimationFrame((_, delta) => {
     if (reduceMotion || !heroInView) return;
     const vf = velocityFactor.get();
-    if (vf < 0) direction.current = 1;
-    else if (vf > 0) direction.current = -1;
+    // Scroll down (vf > 0) reverses marquee right (+1); scroll up (vf < 0) moves left (-1)
+    if (vf > 0.05) direction.current = 1;
+    else if (vf < -0.05) direction.current = -1;
 
     let next = baseX.get() + direction.current * 2.8 * (delta / 1000);
-    next += direction.current * Math.abs(vf) * 2.8 * (delta / 1000);
+    next += direction.current * Math.abs(vf) * 2.2 * (delta / 1000);
 
     // Wrap cleanly across two identical halves (-50% to 0%)
     if (next <= -50) next += 50;

@@ -216,44 +216,42 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -20, scale: 0.85 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-5 top-5 z-50 flex items-center gap-3 sm:right-9 sm:top-7"
+            className="fixed right-5 top-5 z-[70] flex items-center gap-3 sm:right-9 sm:top-7"
           >
             {/* Rolling current section + theme pill */}
-            {!menuOpen && (
-              <div className="flex items-center gap-2 rounded-full border border-black/10 bg-[#f7f7f5]/85 py-1.5 pl-4 pr-1.5 shadow-[0_12px_35px_-10px_rgba(0,0,0,0.2)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/85 dark:shadow-[0_12px_35px_-10px_rgba(0,0,0,0.65)]">
-                <div className="relative flex h-5 w-24 items-center overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={currentSection.id}
-                      initial={{ y: 14, opacity: 0 }}
-                      animate={{ y: 0, opacity: 1 }}
-                      exit={{ y: -14, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                      className="flex items-center gap-2 text-xs font-medium tracking-tight"
-                    >
-                      <span className="font-mono text-[10px] text-[#3b66f5]">
-                        {currentSection.num}
-                      </span>
-                      <span className="truncate">{currentSection.label}</span>
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-
-                <MagneticButton strength={0.2}>
-                  <button
-                    type="button"
-                    onClick={toggleTheme}
-                    aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-                    className="group relative grid h-8 w-8 place-items-center overflow-hidden rounded-full border border-black/10 transition-colors duration-300 hover:border-transparent hover:text-white dark:border-white/15 dark:hover:text-black"
+            <div className="flex items-center gap-2 rounded-full border border-black/10 bg-[#f7f7f5]/85 py-1.5 pl-4 pr-1.5 shadow-[0_12px_35px_-10px_rgba(0,0,0,0.2)] backdrop-blur-xl dark:border-white/15 dark:bg-[#17181c]/85 dark:shadow-[0_12px_35px_-10px_rgba(0,0,0,0.65)]">
+              <div className="relative flex h-5 w-24 items-center overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={currentSection.id}
+                    initial={{ y: 14, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: -14, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex items-center gap-2 text-xs font-medium tracking-tight"
                   >
-                    <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
-                    <span className="relative z-10">
-                      <ThemeIcon dark={dark} />
+                    <span className="font-mono text-[10px] text-[#3b66f5]">
+                      {currentSection.num}
                     </span>
-                  </button>
-                </MagneticButton>
+                    <span className="truncate">{currentSection.label}</span>
+                  </motion.span>
+                </AnimatePresence>
               </div>
-            )}
+
+              <MagneticButton strength={0.2}>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+                  className="group relative grid h-8 w-8 place-items-center overflow-hidden rounded-full border border-black/10 transition-colors duration-300 hover:border-transparent hover:text-white dark:border-white/15 dark:hover:text-black"
+                >
+                  <CircleFill className="bg-[#141517] dark:bg-[#f2f2ef]" />
+                  <span className="relative z-10">
+                    <ThemeIcon dark={dark} />
+                  </span>
+                </button>
+              </MagneticButton>
+            </div>
 
             {/* Magnetic Circular Menu Trigger with Live Scroll-Progress Ring */}
             <MagneticButton strength={0.35}>
@@ -262,7 +260,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen((open) => !open)}
                 aria-expanded={menuOpen}
                 aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-                className="group relative grid h-14 w-14 place-items-center overflow-hidden rounded-full bg-[#141517] text-[#f7f7f5] shadow-2xl transition-colors duration-300 dark:bg-[#f2f2ef] dark:text-[#111215]"
+                className="group relative grid h-14 w-14 place-items-center overflow-hidden rounded-full border border-black/10 bg-[#f7f7f5]/90 text-[#141517] shadow-2xl backdrop-blur-xl transition-colors duration-300 hover:border-transparent hover:text-white dark:border-white/15 dark:bg-[#17181c]/90 dark:text-[#f2f2ef] dark:hover:text-white"
               >
                 <CircleFill className="bg-[#3b66f5]" />
 
@@ -323,7 +321,7 @@ export default function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-black/45 backdrop-blur-xs"
+              className="fixed inset-0 z-[60] bg-black/45 backdrop-blur-xs"
             />
 
             <motion.aside
@@ -335,14 +333,14 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "calc(100% + 100px)" }}
               transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
-              className="fixed inset-y-0 right-0 z-40 flex w-full max-w-md flex-col justify-between bg-[#141517] px-10 pb-10 pt-24 text-[#f7f7f5] shadow-2xl dark:bg-[#f7f7f5] dark:text-[#141517] sm:px-14"
+              className="fixed inset-y-0 right-0 z-[60] flex w-full max-w-md flex-col justify-between bg-[#f7f7f5] px-10 pb-10 pt-24 text-[#141517] shadow-2xl dark:bg-[#17181c] dark:text-[#f2f2ef] sm:px-14"
             >
               {/* Animated SVG Curved Left Edge */}
               <svg
                 aria-hidden="true"
                 viewBox="0 0 100 1000"
                 preserveAspectRatio="none"
-                className="pointer-events-none absolute -left-[99px] top-0 h-full w-[100px] fill-[#141517] dark:fill-[#f7f7f5]"
+                className="pointer-events-none absolute -left-[99px] top-0 h-full w-[100px] fill-[#f7f7f5] dark:fill-[#17181c]"
               >
                 <motion.path
                   initial={{ d: "M100 0 L100 1000 Q-120 500 100 0" }}
@@ -353,7 +351,7 @@ export default function Navbar() {
               </svg>
 
               <div>
-                <p className="border-b border-white/15 pb-4 text-[11px] uppercase tracking-[0.22em] text-white/45 dark:border-black/15 dark:text-black/45">
+                <p className="border-b border-black/15 pb-4 text-[11px] uppercase tracking-[0.22em] text-black/45 dark:border-white/15 dark:text-white/45">
                   Navigation
                 </p>
 
@@ -392,9 +390,9 @@ export default function Navbar() {
                 </ul>
               </div>
 
-              <div className="space-y-4 border-t border-white/15 pt-6 dark:border-black/15">
+              <div className="space-y-4 border-t border-black/15 pt-6 dark:border-white/15">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-white/45 dark:text-black/45">
+                  <p className="text-[11px] uppercase tracking-[0.22em] text-black/45 dark:text-white/45">
                     Contact &amp; Links
                   </p>
                   <button
@@ -408,7 +406,7 @@ export default function Navbar() {
                         // Ignore clipboard errors
                       }
                     }}
-                    className="font-mono text-[11px] text-white/75 underline decoration-white/30 underline-offset-4 transition-opacity hover:opacity-70 dark:text-black/75 dark:decoration-black/30"
+                    className="font-mono text-[11px] text-black/75 underline decoration-black/30 underline-offset-4 transition-opacity hover:opacity-70 dark:text-white/75 dark:decoration-white/30"
                   >
                     {copiedEmail ? "Copied!" : "subashmr1301@gmail.com"}
                   </button>
